@@ -1,0 +1,43 @@
+{
+  "_comment": "Edit weights / thresholds and re-run RUN_SOLUTION.bat. Weights inside each block should add to 1.",
+  "random_seed": 42,
+  "population_total_2026": 23000000,
+  "n_slum_uc": 420,
+  "n_waterlogging": 340,
+  "n_gvp": 900,
+  "n_tubewells": 1200,
+  "n_rwh": 700,
+  "n_ugr": 115,
+  "n_land_parcels": 1400,
+  "n_bus_stops": 3200,
+
+  "uc1": {
+    "sewage_lpcd": 135,
+    "return_factor": 0.8,
+    "raw_sewage_bod_mgl": 180,
+    "design_rainfall_mm_hr": 50,
+    "weights_pli": {"untreated_bod": 0.45, "industrial": 0.20, "dumping_near_drain": 0.15, "pathway": 0.20},
+    "weights_fri": {"flood_level_exposure": 0.30, "sar_observed": 0.20, "waterlogging": 0.25, "drain_deficit": 0.15, "imperviousness": 0.10},
+    "weights_grp": {"infiltration": 0.30, "pervious_open_land": 0.25, "gw_depth_stress": 0.25, "extraction": 0.10, "rwh_gap": 0.10},
+    "weights_priority": {"PLI": 0.35, "FRI": 0.30, "TGI": 0.20, "GRP": 0.15},
+    "unit_cost_cr": {"sewer_km": 2.5, "stp_mld": 1.2, "interceptor_km": 6.0, "desilting_km": 0.08, "drain_augment_km": 3.0, "recharge_shaft": 0.04, "cetp_mld": 3.0}
+  },
+  "uc5": {
+    "zone_intense_m": 500,
+    "zone_standard_m": 800,
+    "zone_extended_m": 2000,
+    "tod_far": 4.0,
+    "weights_dpi": {"land_availability": 0.30, "far_headroom": 0.25, "building_age_condition": 0.20, "slum_redevelopment": 0.15, "station_importance": 0.10},
+    "weights_iri": {"water_lpcd": 0.30, "sewer_coverage": 0.25, "stp_headroom": 0.15, "power_headroom": 0.15, "drainage": 0.15},
+    "weights_mcg": {"bus_access": 0.25, "ipt_access": 0.15, "footpath": 0.25, "crossings": 0.15, "parking_ev_bike": 0.20}
+  },
+  "uc6": {
+    "norm_lpcd": 150,
+    "design_rainfall_mm_hr": 50,
+    "weights_water": {"supply_deficit": 0.35, "coverage_gap": 0.25, "aged_pipes": 0.20, "leaks_pressure": 0.20},
+    "weights_sewer": {"coverage_gap": 0.40, "stp_overload": 0.20, "aged_sewer": 0.20, "blockage_overflow": 0.20},
+    "weights_storm": {"capacity_deficit": 0.40, "waterlogging": 0.35, "silt": 0.25},
+    "weights_usgi": {"water": 0.40, "sewer": 0.35, "storm": 0.25},
+    "unit_cost_cr": {"water_pipe_km": 1.2, "pipe_replace_km": 1.5, "ugr_ml": 2.0, "sewer_km": 2.5, "desilting_km": 0.08, "drain_augment_km": 3.0}
+  }
+}

@@ -1,0 +1,65 @@
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2733;--muted:#5d6b7a;--line:#dfe4ea;--accent:#1f4e78;--accent2:#2e75b6}
+[hidden]{display:none !important}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:13px/1.45 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--accent);color:#fff;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:38px;height:38px;border-radius:8px;background:#fff;color:var(--accent);font-weight:800;display:grid;place-items:center}
+header h1{font-size:16px;margin:0}
+header p{margin:0;font-size:11.5px;opacity:.85}
+nav button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:6px;margin-left:4px;cursor:pointer;font-size:12.5px}
+nav button.active,nav button:hover{background:#fff;color:var(--accent)}
+#app{display:grid;grid-template-columns:300px 1fr 340px;height:calc(100vh - 58px - 24px)}
+#side,#info{overflow:auto;padding:10px;background:var(--bg);position:relative;z-index:500;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.q-label,.lbl{font-weight:600;color:var(--accent);margin-bottom:4px;display:block}
+.lbl.small{font-weight:500;color:var(--muted);margin:0}
+.question{font-size:12.5px;color:var(--ink)}
+.hint{font-weight:400;color:var(--muted);font-size:11px}
+select,input[type=text],#mvSearch{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.row input{flex:1}
+.chk{display:block;margin-top:6px;cursor:pointer}
+#legend{margin-top:8px}
+.lg-item{display:flex;align-items:center;gap:6px;margin:2px 0;font-size:12px}
+.lg-sw{width:16px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.15)}
+.lg-ramp{height:12px;border-radius:3px;margin:4px 0}
+.lg-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.kpi{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0;font-size:12px}
+.kpi b{color:var(--accent)}
+.w-row{display:grid;grid-template-columns:64px 1fr 36px;gap:6px;align-items:center;margin:4px 0;font-size:12px}
+.btn-sm{margin-top:6px;padding:4px 10px;border:1px solid var(--line);background:#fff;border-radius:5px;cursor:pointer}
+.ref-item{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:12px;cursor:pointer}
+.ref-dot{width:10px;height:10px;border-radius:50%;flex:none}
+#mapWrap{display:grid;grid-template-rows:minmax(0,1fr) 230px;grid-template-columns:minmax(0,1fr);min-width:0;overflow:hidden;position:relative}
+#map{min-height:0;width:100%;height:100%}
+#bottom{border-top:2px solid var(--accent);background:#fff;display:flex;flex-direction:column;min-height:0}
+#tblTabs{display:flex;gap:2px;padding:4px 6px 0;background:#eef2f6;flex-wrap:wrap}
+#tblTabs button{border:1px solid var(--line);border-bottom:none;background:#e2e8ef;padding:4px 10px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px}
+#tblTabs button.active{background:#fff;color:var(--accent);font-weight:600}
+#tblWrap{overflow:auto;flex:1}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th{position:sticky;top:0;background:var(--accent);color:#fff;text-align:left;padding:4px 6px;white-space:nowrap;cursor:pointer}
+td{padding:3px 6px;border-bottom:1px solid #eef1f4;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+tbody tr:hover{background:#eaf2fb;cursor:pointer}
+#info h3{margin:0 0 4px;font-size:14px;color:var(--accent)}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;color:#fff}
+.bar{display:grid;grid-template-columns:110px 1fr 38px;gap:6px;align-items:center;margin:3px 0;font-size:12px}
+.bar .track{background:#edf0f3;border-radius:4px;height:9px;overflow:hidden}
+.bar .fill{height:100%}
+.recs{margin:6px 0 0;padding-left:16px}
+.recs li{margin:3px 0}
+.attr{width:100%;font-size:11.5px}
+.attr td{white-space:normal;padding:2px 4px}
+.attr td:first-child{color:var(--muted);width:48%}
+.info-empty{color:var(--muted);padding:20px 6px;text-align:center}
+footer{height:24px;line-height:24px;font-size:11px;color:var(--muted);padding:0 12px;background:#fff;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden}
+#mappingView{position:fixed;z-index:2000;top:58px;bottom:24px;left:0;right:0;background:var(--bg);padding:12px;display:flex;flex-direction:column;gap:8px}
+.mv-head{display:grid;grid-template-columns:320px 1fr auto;gap:10px;align-items:center}
+#mvInfo{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12.5px}
+.mv-table{overflow:auto;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px}
+.mv-table td{white-space:normal;vertical-align:top}
+.role{padding:1px 6px;border-radius:8px;font-size:11px}
+.role.Primary{background:#c6efce}.role.Support{background:#ddebf7}.role.Constraint{background:#f8cbad}.role.Context{background:#ededed}
+.leaflet-popup-content{font-size:12px;max-height:260px;overflow:auto}
+@media (max-width:1100px){#app{grid-template-columns:260px 1fr}#info{display:none}}
