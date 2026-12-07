@@ -72,6 +72,9 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 .ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
 .ins .card{border-top:3px solid var(--acc)}
 .ins .card.g{border-top-color:#2a9d8f}
+.ins.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ins .card .tag{margin-top:6px}
+@media(max-width:900px){.ins.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .small{font-size:14px;color:var(--mute)}
 code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .steps{counter-reset:s;list-style:none;padding:0}
@@ -99,340 +102,307 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
 <!-- 1 TITLE -->
 <section class="slide" data-t="Title">
   <div>
-    <div class="kick">Ministry of Housing &amp; Urban Affairs · City Urban Observatory</div>
-    <h1>Delhi on a 500 m National Spatial Grid: three use cases, working end to end</h1>
-    <p class="sub">PMGS layers from every department, combined cell by cell into decisions: where to clean the river first, where to densify around metro, and which pipes and drains to fix.</p>
+    <div class="kick">Ministry of Housing and Urban Affairs (MoHUA) · City Urban Observatory (CUO)</div>
+    <h1>One map of Delhi that every department can plan from</h1>
+    <p class="sub">The City Urban Observatory can bring the map layers of every department onto one common grid of 500-metre squares. Officers can then see, for any part of the city, where the problem is, how serious it is, and what action it needs.</p>
   </div>
   <div class="two">
-    <div class="reel" data-frames="uc1_01_class|Priority class per grid cell (UC1);uc5_02_class|TOD class around 207 stations (UC5);uc6_01_class|Utility gap class (UC6);map_01_uc1|Use case to PMGS layer matrix"></div>
+    <div class="reel" data-frames="uc1_01_class|River and flood priority, square by square;uc5_02_class|Development potential around metro stations;uc6_01_class|Water, sewer and drainage gaps;map_01_uc1|Which department data each question needs"></div>
     <div>
       <div class="kpis">
-        <div class="kpi"><b data-n="6064">0</b><span>grid cells of 500 m</span></div>
-        <div class="kpi"><b data-n="1481">0</b><span>km² of NCT Delhi</span></div>
-        <div class="kpi"><b data-n="8">0</b><span>use cases mapped</span></div>
-        <div class="kpi"><b data-n="3">0</b><span>use cases built</span></div>
+        <div class="kpi"><b data-n="6064">0</b><span>squares of 500 m covering Delhi</span></div>
+        <div class="kpi"><b data-n="1481">0</b><span>square kilometres</span></div>
+        <div class="kpi"><b data-n="8">0</b><span>city questions it can answer</span></div>
+        <div class="kpi"><b data-n="3">0</b><span>shown working in this demonstration</span></div>
       </div>
       <div class="card" style="margin-top:12px">
         <div class="gridart" id="gridart"></div>
-        <p class="small" style="margin:8px 0 0">Every square is one grid cell. Each department layer is summarised into it, so water, sewer, metro and flood data can be added up in one place.</p>
+        <p class="small" style="margin:8px 0 0">Each square carries the data of every department for that small area: people, pipes, drains, flood levels, land, metro access.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2 WHAT WE BUILT -->
-<section class="slide" data-t="What we built">
-  <div><div class="kick">What the platform delivers</div><h2>One grid, eight use cases, three decision tools working today</h2></div>
+<!-- 2 WHAT IT CAN DO -->
+<section class="slide" data-t="What it can do">
+  <div><div class="kick">What the platform can do</div><h2>Today each department plans from its own map. The grid lets them plan from one.</h2></div>
   <div class="two even">
     <div class="ins" style="grid-template-columns:minmax(0,1fr)">
-      <div class="card"><h3>Layer requirement matrix</h3><p>For all 8 CUO use cases: which of the 294 PMGS layers each one needs, the role it plays, the attributes required from the department, and what it gives per grid cell.</p></div>
-      <div class="card"><h3>Delhi on one common grid</h3><p>Department layers summarised to 6,064 cells of 500 m, so water, sewer, drains, flood, land and transit data sit side by side for every part of the city.</p></div>
-      <div class="card"><h3>Three decision tools</h3><p>River &amp; Watershed, TOD &amp; Metro, and Utility Networks: ranked cells, project clusters, work quantities and an interactive dashboard.</p></div>
+      <div class="card"><h3>Bring department data together</h3><p>Water and sewer lines of the Delhi Jal Board (DJB), drains of the Irrigation and Flood Control Department (I&amp;FC) and the Public Works Department (PWD), land of the Delhi Development Authority (DDA), metro of the Delhi Metro Rail Corporation (DMRC), and more, all on one base.</p></div>
+      <div class="card"><h3>Tell each department what data is needed</h3><p>For every city question, it lists which of the PM GatiShakti (PMGS) map layers are needed and which details each layer must carry. Data requests become precise.</p></div>
+      <div class="card"><h3>Point to where action is needed</h3><p>Every square gets a clear rating: Critical, High, Medium or Low. Neighbouring squares that need the same work are grouped into one project.</p></div>
     </div>
-    <div class="reel" data-frames="map_01_uc1|Which PMGS layers each use case needs;map_02_uc5|Pick a use case to see its layers and attributes;map_03_search|Search a layer: every use case that uses it"></div>
+    <div class="reel" data-frames="map_01_uc1|Which layers each city question needs;map_02_uc5|Choose a question to see its data needs;map_03_search|Search a layer to see every question that uses it"></div>
   </div>
 </section>
 
-<!-- 3 PIPELINE -->
+<!-- 3 HOW -->
 <section class="slide" data-t="How it works">
-  <div><div class="kick">Method common to all three use cases</div><h2>From department layers to a ranked list of projects</h2>
-  <p class="sub">The same seven steps run for every use case. Only the layers, indicators and rules change.</p></div>
+  <div><div class="kick">How it works</div><h2>Five steps from department maps to a list of priority areas</h2>
+  <p class="sub">The same five steps can be applied to any city question. Only the data and the rules change.</p></div>
   <div>
     <div class="flow">
-      <div class="st" style="transition-delay:.05s"><b>PMGS layers</b><small>Points, lines, polygons from DJB, PWD, I&amp;FC, DMRC, DDA, MCD</small></div>
-      <div class="st" style="transition-delay:.2s"><b>500 m grid</b><small>Count, length, area share or nearest distance per cell</small></div>
-      <div class="st" style="transition-delay:.35s"><b>Indicators</b><small>Untreated BOD, lpcd, flood exposure, vacant land…</small></div>
-      <div class="st" style="transition-delay:.5s"><b>Indices</b><small>Min-max scaled to 0–1, weighted sum per theme</small></div>
-      <div class="st" style="transition-delay:.65s"><b>Composite</b><small>One score per cell (WPS, DPI, USGI)</small></div>
-      <div class="st" style="transition-delay:.8s"><b>Class</b><small><span class="n">Top 5%</span> Critical, next 10% High, next 25% Medium</small></div>
-      <div class="st" style="transition-delay:.95s"><b>Actions</b><small>Rule engine picks the intervention and its quantity; neighbouring cells join into projects</small></div>
+      <div class="st" style="transition-delay:.05s"><b>1. Collect</b><small>Map layers from each department, as they already keep them</small></div>
+      <div class="st" style="transition-delay:.25s"><b>2. Place on the grid</b><small>Each layer is summed up for every 500 m square</small></div>
+      <div class="st" style="transition-delay:.45s"><b>3. Score</b><small>Each square is scored on a few simple questions, 0 to 100</small></div>
+      <div class="st" style="transition-delay:.65s"><b>4. Rank</b><small><span class="n">Top 5%</span> Critical, next 10% High, next 25% Medium, rest Low</small></div>
+      <div class="st" style="transition-delay:.85s"><b>5. Act</b><small>Each square gets a suggested action; nearby squares join into projects</small></div>
     </div>
     <div class="two even" style="margin-top:18px">
-      <div class="card"><h3>Why a grid and not ward boundaries?</h3><ul><li>Every cell has the same size, so scores are comparable across Delhi.</li><li>Layers from different departments meet in one table without boundary disputes.</li><li>Cells roll up to wards, zones, STP or UGR command areas whenever needed.</li></ul></div>
-      <div class="card"><h3>Transparent and adjustable</h3><ul><li>Weights and thresholds are set with MoHUA and the departments.</li><li>Dashboard sliders re-score all 6,064 cells live.</li><li>Every cell shows the components behind its score.</li></ul></div>
+      <div class="card"><h3>Why squares and not ward boundaries?</h3><ul><li>Every square is the same size, so one area can be fairly compared with another.</li><li>No disputes over whose boundary a pipe or drain falls in.</li><li>Squares still add up to wards, zones or service areas when a report needs them.</li></ul></div>
+      <div class="card"><h3>Open and adjustable</h3><ul><li>Officers can change how much each factor counts and see the map re-rank at once.</li><li>Every rating can be opened to see the reasons behind it.</li><li>When departments update their data, the ratings update too.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 EIGHT QUESTIONS -->
+<section class="slide" data-t="Eight questions">
+  <div><div class="kick">The questions it can answer</div><h2>Eight city questions, three shown working in this demonstration</h2></div>
+  <div>
+    <div class="ins four">
+      <div class="card g"><h3>River and watershed</h3><p>Where is the river being polluted, and where do floods and falling groundwater need action?</p><span class="tag S">Demonstrated</span></div>
+      <div class="card"><h3>Lakes, parks and green cover</h3><p>Which areas lack water bodies and green space, and how can they be connected?</p></div>
+      <div class="card"><h3>Building density</h3><p>Where is the city over-built, and where is there room to grow?</p></div>
+      <div class="card"><h3>Road network</h3><p>Which areas have too few roads or poor road links?</p></div>
+      <div class="card g"><h3>Development around metro</h3><p>Which metro station areas can take more housing and jobs, and what must be fixed first?</p><span class="tag S">Demonstrated</span></div>
+      <div class="card g"><h3>Water, sewer and drainage</h3><p>Where are water supply, sewerage and storm drains falling short?</p><span class="tag S">Demonstrated</span></div>
+      <div class="card"><h3>Traffic and parking</h3><p>Where do congestion, parking shortage and accidents cluster?</p></div>
+      <div class="card"><h3>Solid waste</h3><p>Where is garbage dumped, and which dumpsites need clearing first?</p></div>
     </div>
   </div>
 </section>
 
 <!-- UC1 -->
-<section class="slide" data-t="UC1 · Question">
-  <div><div class="kick">Use case 1 · River &amp; Watershed Management</div><h2>Which areas need action first to clean the Yamuna and cut flood risk?</h2>
-  <p class="sub">Delhi treats only part of its sewage; drains carry the rest to the river. Floods and waterlogging hit the same low areas each monsoon, while groundwater keeps falling.</p></div>
-  <div class="scroll"><table>
-    <thead><tr><th>Layer (department)</th><th>Role</th><th>Why it is needed</th><th>What it does in the model</th></tr></thead>
-    <tbody>
-    <tr><td>STP (DJB)</td><td><span class="tag P">Primary</span></td><td>Capacity vs actual inflow decides how much sewage goes untreated</td><td>Capacity-weighted command areas; inflow, utilisation, bypass MLD → treatment gap index (TGI)</td></tr>
-    <tr><td>Sewer network + population</td><td><span class="tag P">Primary</span></td><td>Unsewered people are the source of untreated load</td><td>Sewage = pop × 135 lpcd × 0.8; unsewered share → untreated BOD</td></tr>
-    <tr><td>1976 DMP natural drains</td><td><span class="tag P">Primary</span></td><td>Drains are the pathway from colonies to the river</td><td>Distance to drain, tapped / untapped, BOD t/day → pollution pathway</td></tr>
-    <tr><td>DSIIDC industrial areas, CETP</td><td><span class="tag S">Support</span></td><td>Industrial effluent adds load beyond domestic sewage</td><td>Industrial area share per cell → PLI component</td></tr>
-    <tr><td>Solid waste sites / GVP</td><td><span class="tag S">Support</span></td><td>Garbage dumped near drains chokes flow and pollutes</td><td>GVP count within 200 m of a drain → dumping score</td></tr>
-    <tr><td>Flood levels 205–212 m, SAR inundation</td><td><span class="tag P">Primary</span></td><td>Shows land the river actually reaches</td><td>Area share under each level + 2022/23 SAR extent → flood risk (FRI)</td></tr>
-    <tr><td>Water logging, storm drains</td><td><span class="tag S">Support</span></td><td>Urban flooding comes from drains too small for 50 mm/hr</td><td>Runoff vs drain capacity, logging points → FRI</td></tr>
-    <tr><td>Tube wells, RWH, ridge, O-zone</td><td><span class="tag X">Constraint</span></td><td>Where water can soak in and where it is being pulled out</td><td>Infiltration, open land, depth to water, extraction → recharge potential (GRP)</td></tr>
-    </tbody></table></div>
+<section class="slide" data-t="River · The question">
+  <div><div class="kick">River and watershed</div><h2>Which parts of Delhi need action first to clean the Yamuna and reduce flooding?</h2>
+  <p class="sub">Sewage that is not treated flows through drains into the river. The same low-lying areas flood every monsoon, while groundwater keeps falling.</p></div>
+  <div class="two">
+    <div class="scroll"><table>
+      <thead><tr><th>Department data</th><th>What it tells us</th></tr></thead>
+      <tbody>
+      <tr><td>Sewage Treatment Plants (STP), Delhi Jal Board</td><td>How much sewage each plant can treat and how much reaches it</td></tr>
+      <tr><td>Sewer lines and population</td><td>Which colonies are not connected to sewers</td></tr>
+      <tr><td>Natural drains, I&amp;FC</td><td>Which drains carry sewage to the river, and how much</td></tr>
+      <tr><td>Industrial areas and Common Effluent Treatment Plants (CETP)</td><td>Where factory waste adds to the load</td></tr>
+      <tr><td>Garbage points</td><td>Where waste dumped near drains chokes and pollutes them</td></tr>
+      <tr><td>Flood levels and satellite flood maps</td><td>Land the river actually reached in the 2022 and 2023 floods</td></tr>
+      <tr><td>Water-logging spots and storm drains</td><td>Where drains are too small for heavy rain</td></tr>
+      <tr><td>Tube wells, rainwater harvesting, Ridge</td><td>Where rain can recharge groundwater and where it is being over-drawn</td></tr>
+      </tbody></table></div>
+    <div class="reel" data-frames="uc1_09_stp|Treatment plants and their load;uc1_05_fri_wl|Flood risk with drains and water-logging spots;uc1_06_grp|Where groundwater can be recharged"></div>
+  </div>
 </section>
 
-<section class="slide" data-t="UC1 · Method">
-  <div><div class="kick">Use case 1 · Method</div><h2>Four indices, one watershed priority score</h2></div>
+<section class="slide" data-t="River · How">
+  <div><div class="kick">River and watershed · How the platform answers it</div><h2>Every square is checked on four questions, then given one priority rating</h2></div>
   <div class="two even">
     <div>
-      <div class="formula">WPS = 0.35·PLI + 0.30·FRI + 0.20·TGI + 0.15·GRP</div>
-      <div class="bars">
-        <div class="row"><span>Pollution load (PLI)</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">0.35</span></div>
-        <div class="row"><span>Flood risk (FRI)</span><div class="tr"><div class="fl" style="--w:86%"></div></div><span class="v">0.30</span></div>
-        <div class="row"><span>Treatment gap (TGI)</span><div class="tr"><div class="fl" style="--w:57%"></div></div><span class="v">0.20</span></div>
-        <div class="row"><span>Recharge (GRP)</span><div class="tr"><div class="fl" style="--w:43%"></div></div><span class="v">0.15</span></div>
+      <div class="ins" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="card"><h3>How much pollution starts here?</h3><p>Untreated sewage, factory waste, garbage near drains.</p></div>
+        <div class="card"><h3>Is the sewage being treated?</h3><p>Sewer connection, and whether the serving plant is overloaded.</p></div>
+        <div class="card"><h3>Does it flood?</h3><p>River flood levels, past floods, water-logging, drain size.</p></div>
+        <div class="card"><h3>Can it recharge groundwater?</h3><p>Open land, soil, depth of water table, tube-well use.</p></div>
       </div>
-      <div class="card" style="margin-top:12px">
-        <p><b>PLI</b> untreated BOD 45%, industrial 20%, pathway to drain 20%, dumping near drain 15%</p>
-        <p><b>FRI</b> flood-level exposure 30%, waterlogging 25%, SAR observed 20%, drain deficit 15%, imperviousness 10%</p>
-        <p><b>GRP</b> infiltration 30%, open land 25%, water-table stress 25%, extraction 10%, RWH gap 10%</p>
-        <p style="margin:0"><b>Rules</b> pick the main action per cell: sewer extension, STP augmentation, interception of untapped drain, storm drain, floodplain protection or recharge. Touching cells with the same action become one project cluster.</p>
-      </div>
+      <div class="card" style="margin-top:12px"><p style="margin:0">The four answers are combined into one priority rating. The suggested action follows the main problem: connect to sewers, expand a treatment plant, intercept a drain, widen storm drains, protect the floodplain or build recharge pits.</p></div>
     </div>
-    <div class="reel" data-frames="uc1_02_pli|Pollution Load Index;uc1_03_tgi|Treatment Gap Index;uc1_04_fri|Flood Risk Index;uc1_05_fri_wl|Flood risk with water-logging points;uc1_06_grp|Groundwater Recharge Potential;uc1_01_class|Combined: watershed priority class"></div>
+    <div class="reel" data-frames="uc1_02_pli|Pollution;uc1_03_tgi|Sewage treatment gap;uc1_04_fri|Flood risk;uc1_06_grp|Groundwater recharge potential;uc1_01_class|Combined priority rating"></div>
   </div>
 </section>
 
-<section class="slide" data-t="UC1 · Results">
-  <div><div class="kick">Use case 1 · Results</div><h2>1,394 MLD reaches the river untreated, and 296 projects would fix most of it</h2></div>
+<section class="slide" data-t="River · What it shows">
+  <div><div class="kick">River and watershed · What the platform can show</div><h2>It can trace river pollution back to the colonies, drains and plants causing it</h2></div>
   <div class="two">
-    <div class="reel" data-frames="uc1_01_class|Priority class: 307 Critical, 607 High;uc1_07_project|Primary project per grid;uc1_08_projzoom|Project P001: sewer extension, Rohini;uc1_09_stp|STP gap table: overloaded plants;uc1_10_info|Click a cell: components and actions"></div>
+    <div class="reel" data-frames="uc1_01_class|Priority rating of every square;uc1_07_project|Main action needed in each square;uc1_08_projzoom|Squares grouped into a sewer project in Rohini;uc1_10_info|Open any square to see why it is rated so"></div>
     <div>
+      <p class="small" style="margin:0 0 8px">Example output on illustrative data. MLD means million litres per day.</p>
       <div class="kpis">
-        <div class="kpi"><b data-n="2484">0</b><span>MLD sewage made</span></div>
-        <div class="kpi"><b data-n="1394">0</b><span>MLD untreated</span></div>
-        <div class="kpi"><b data-n="82.76" data-d="2">0</b><span>lakh people unsewered</span></div>
-        <div class="kpi"><b data-n="8">0</b><span>STPs overloaded</span></div>
-        <div class="kpi"><b data-n="296">0</b><span>projects</span></div>
-        <div class="kpi"><b data-n="307">0</b><span>Critical cells</span></div>
+        <div class="kpi"><b data-n="1394">0</b><span>MLD of sewage reaching drains untreated</span></div>
+        <div class="kpi"><b data-n="82.76" data-d="2">0</b><span>lakh people not on sewers</span></div>
+        <div class="kpi"><b data-n="8">0</b><span>of 20 treatment plants overloaded</span></div>
+        <div class="kpi"><b data-n="296">0</b><span>project areas identified</span></div>
       </div>
-      <h3 style="margin-top:14px">Projects by type</h3>
-      <div class="bars">
-        <div class="row"><span>Sewer extension</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">143</span></div>
-        <div class="row"><span>STP augmentation</span><div class="tr"><div class="fl" style="--w:42%"></div></div><span class="v">60</span></div>
-        <div class="row"><span>Storm drain</span><div class="tr"><div class="fl" style="--w:26%"></div></div><span class="v">37</span></div>
-        <div class="row"><span>Floodplain protection</span><div class="tr"><div class="fl" style="--w:26%"></div></div><span class="v">37</span></div>
-        <div class="row"><span>Recharge</span><div class="tr"><div class="fl" style="--w:8%"></div></div><span class="v">12</span></div>
-        <div class="row"><span>Drain interception</span><div class="tr"><div class="fl" style="--w:5%"></div></div><span class="v">7</span></div>
-      </div>
-      <p class="small">Illustrative data.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-t="UC1 · For MoHUA">
-  <div><div class="kick">Use case 1 · What MoHUA can do with it</div><h2>Sewers first: unsewered colonies carry most of the river load</h2></div>
-  <div>
-    <div class="ins">
-      <div class="card"><h3>Insight: sewers before plants</h3><p>143 sewer extension projects reach 26 lakh people. Building more STP capacity without them leaves plants under-fed in some areas and overloaded in others.</p></div>
-      <div class="card"><h3>Insight: four STPs drive the bypass</h3><p>Delhi Gate 239%, Yamuna Vihar 210%, Keshopur 183% (195.7 MLD bypass), Coronation Pillar 157%. Augment these or move their command areas to plants with headroom.</p></div>
-      <div class="card"><h3>Insight: three drains carry the heaviest load</h3><p>Najafgarh 64.6 t/day BOD, Shahdara 46.4 and Barapullah 45.3. Barapullah is still untapped, so interceptors there are a quick win.</p></div>
-    </div>
-    <div class="ins" style="margin-top:12px">
-      <div class="card g"><h3>Sequence the interventions</h3><p>Order work by WPS score and project cluster; P001 Rohini (26 cells, 1.92 lakh people) comes first.</p></div>
-      <div class="card g"><h3>Coordinate DJB, I&amp;FC and MCD</h3><p>One cell shows the sewer, drain and flood action together, so departments plan the same street once.</p></div>
-      <div class="card g"><h3>Protect recharge zones</h3><p>High GRP cells on the ridge and floodplain are where land-use controls and recharge shafts work best.</p></div>
+      <h3 style="margin-top:14px">What an officer can decide from it</h3>
+      <ul>
+        <li>Which colonies to connect to sewers first.</li>
+        <li>Which overloaded plants to expand, or whose area to shift to a plant with spare room.</li>
+        <li>Which drains to intercept before they reach the Yamuna.</li>
+        <li>Where DJB, I&amp;FC and the Municipal Corporation of Delhi (MCD) should work on the same street together.</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- UC5 -->
-<section class="slide" data-t="UC5 · Question">
-  <div><div class="kick">Use case 5 · TOD &amp; Metro Influence Zones</div><h2>Which metro stations are ready for transit-oriented densification, and what is missing at the rest?</h2>
-  <p class="sub">TOD policy allows FAR 4.0 near stations, but land, pipes and last-mile access decide whether it can actually happen.</p></div>
-  <div class="scroll"><table>
-    <thead><tr><th>Layer (department)</th><th>Role</th><th>Why it is needed</th><th>What it does in the model</th></tr></thead>
-    <tbody>
-    <tr><td>Metro stations, routes, RRTS</td><td><span class="tag P">Primary</span></td><td>Define the influence zones</td><td>Buffers of 500 m (intense), 800 m (standard), 2 km (extended); interchange and ridership → importance</td></tr>
-    <tr><td>Vacant / Govt / DDA land parcels</td><td><span class="tag P">Primary</span></td><td>Land is what makes redevelopment possible</td><td>Hectares of vacant + public land per cell → land availability</td></tr>
-    <tr><td>Buildings (FAR, age, condition)</td><td><span class="tag P">Primary</span></td><td>Gap between built and permitted FAR</td><td>FAR headroom × area → additional built-up area; old stock → renewal</td></tr>
-    <tr><td>Slums / JJ clusters</td><td><span class="tag S">Support</span></td><td>In-situ redevelopment opportunity</td><td>Slum share → DPI component</td></tr>
-    <tr><td>Water, sewer, STP, power</td><td><span class="tag P">Primary</span></td><td>Density needs pipes and capacity</td><td>lpcd, sewer coverage, STP and substation headroom → readiness (IRI)</td></tr>
-    <tr><td>Bus stops, IPT stands, footpaths, parking, EV, bikes</td><td><span class="tag S">Support</span></td><td>Riders must reach the station on foot or feeder</td><td>Counts and coverage → multimodal connectivity gap (MCG)</td></tr>
-    <tr><td>ASI monuments, ridge, floodplain</td><td><span class="tag X">Constraint</span></td><td>Places where height or building is restricted</td><td>Cells inside these are marked Constrained</td></tr>
-    </tbody></table></div>
+<section class="slide" data-t="Metro · The question">
+  <div><div class="kick">Development around metro stations</div><h2>Which metro station areas are ready for more homes and jobs, and what must be fixed first?</h2>
+  <p class="sub">Transit-Oriented Development (TOD) allows taller, denser building near stations, up to a Floor Area Ratio (FAR) of 4. Whether it can happen depends on land, pipes and how people reach the station.</p></div>
+  <div class="two">
+    <div class="scroll"><table>
+      <thead><tr><th>Department data</th><th>What it tells us</th></tr></thead>
+      <tbody>
+      <tr><td>Metro stations, and Regional Rapid Transit System (RRTS) stations</td><td>The areas within walking distance: 500 m, 800 m and 2 km</td></tr>
+      <tr><td>Vacant and government land, DDA</td><td>Land available for new development</td></tr>
+      <tr><td>Buildings: age, condition, how much is built</td><td>Room to build more, and old buildings ready for renewal</td></tr>
+      <tr><td>Slum and unauthorised colony boundaries</td><td>Chances for redevelopment with better housing</td></tr>
+      <tr><td>Water, sewer, treatment plants, power</td><td>Whether the area can serve more people</td></tr>
+      <tr><td>Bus stops, auto stands, footpaths, parking, bike docks</td><td>How easily people reach the station</td></tr>
+      <tr><td>Archaeological Survey of India (ASI) monuments, Ridge forest, river floodplain</td><td>Where building is restricted</td></tr>
+      </tbody></table></div>
+    <div class="reel" data-frames="uc5_01_miz|Walking-distance zones around each station;uc5_06_bua|Extra floor space possible;uc5_05_mcg|How easily people reach the station"></div>
+  </div>
 </section>
 
-<section class="slide" data-t="UC5 · Method">
-  <div><div class="kick">Use case 5 · Method</div><h2>Potential, readiness and access decide each zone's TOD class</h2></div>
+<section class="slide" data-t="Metro · How">
+  <div><div class="kick">Development around metro stations · How the platform answers it</div><h2>Every square near a station is checked for potential, readiness and access</h2></div>
   <div class="two even">
     <div>
-      <div class="formula">DPI = 0.30 land + 0.25 FAR headroom + 0.20 old stock + 0.15 slum + 0.10 station</div>
-      <div class="formula">IRI = 0.30 water + 0.25 sewer + 0.15 STP + 0.15 power + 0.15 drainage</div>
-      <div class="formula">MCG = 0.25 bus + 0.25 footpath + 0.20 parking/EV/bike + 0.15 IPT + 0.15 crossings</div>
-      <div class="card" style="margin-top:10px">
-        <table><thead><tr><th>Class</th><th>Meaning</th><th>Package</th></tr></thead><tbody>
-        <tr><td>A</td><td>High potential, infra ready</td><td>Notify TOD, allow FAR 4.0</td></tr>
-        <tr><td>B</td><td>High potential, infra gap</td><td>Upgrade water / sewer first</td></tr>
-        <tr><td>C</td><td>Medium potential</td><td>Access and street works</td></tr>
-        <tr><td>D</td><td>Low potential</td><td>Maintain, feeder buses</td></tr>
-        <tr><td>Constrained</td><td>ASI, ridge, floodplain</td><td>No densification</td></tr>
+      <div class="ins" style="grid-template-columns:minmax(0,1fr)">
+        <div class="card"><h3>Is there potential?</h3><p>Free land, room to build more, old buildings, slum redevelopment, station importance.</p></div>
+        <div class="card"><h3>Is the infrastructure ready?</h3><p>Water per person, sewer coverage, spare capacity at the treatment plant and power substation, drainage.</p></div>
+        <div class="card"><h3>Can people reach the station?</h3><p>Buses, autos and taxis, footpaths, road crossings, parking, electric vehicle (EV) charging and bikes.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="reel" data-frames="uc5_03_dpi|Development potential;uc5_04_iri|Infrastructure readiness;uc5_05_mcg|Gaps in access to the station;uc5_02_class|Result: readiness class of each square"></div>
+      <div class="card" style="margin-top:12px">
+        <table><thead><tr><th>Class</th><th>What it means</th></tr></thead><tbody>
+        <tr><td>A</td><td>Potential and ready: can go ahead</td></tr>
+        <tr><td>B</td><td>Potential, but pipes or power must come first</td></tr>
+        <tr><td>C, D</td><td>Infill only, or improve streets and access</td></tr>
+        <tr><td>No-build</td><td>Monument, forest or floodplain area</td></tr>
         </tbody></table>
       </div>
     </div>
-    <div class="reel" data-frames="uc5_01_miz|Metro influence zones: 500 m / 800 m / 2 km;uc5_03_dpi|Development Potential Index;uc5_04_iri|Infrastructure Readiness Index;uc5_05_mcg|Multimodal Connectivity Gap;uc5_06_bua|Additional built-up area possible;uc5_02_class|TOD class A / B / C / D"></div>
   </div>
 </section>
 
-<section class="slide" data-t="UC5 · Results">
-  <div><div class="kick">Use case 5 · Results</div><h2>85 lakh people live within 800 m of a station; 62 cells are ready for TOD now</h2></div>
+<section class="slide" data-t="Metro · What it shows">
+  <div><div class="kick">Development around metro stations · What the platform can show</div><h2>It can pick the stations ready now, and list what holds the rest back</h2></div>
   <div class="two">
-    <div class="reel" data-frames="uc5_02_class|TOD class per cell;uc5_07_station|Station ranking table;uc5_08_info|Click a cell: DPI, IRI, MCG and package;uc5_06_bua|Extra floor area by cell"></div>
+    <div class="reel" data-frames="uc5_02_class|Readiness class around every station;uc5_07_station|Stations ranked, with what each needs;uc5_08_info|Open a square to see its scores"></div>
     <div>
+      <p class="small" style="margin:0 0 8px">Example output on illustrative data, squares within 800 m of a station.</p>
       <div class="kpis">
-        <div class="kpi"><b data-n="207">0</b><span>metro + RRTS stations</span></div>
-        <div class="kpi"><b data-n="1249">0</b><span>cells within 800 m</span></div>
-        <div class="kpi"><b data-n="85.17" data-d="2">0</b><span>lakh people in zone</span></div>
-        <div class="kpi"><b data-n="528.7" data-d="1">0</b><span>ha vacant + public land</span></div>
+        <div class="kpi"><b data-n="207">0</b><span>metro and RRTS stations covered</span></div>
+        <div class="kpi"><b data-n="85.17" data-d="2">0</b><span>lakh people live within 800 m</span></div>
       </div>
-      <h3 style="margin-top:14px">Cells within 800 m, by TOD class</h3>
-      <div class="bars">
+      <div class="bars" style="margin-top:12px">
         <div class="row"><span>A: ready</span><div class="tr"><div class="fl" style="--w:13%;background:#1a9641"></div></div><span class="v">62</span></div>
-        <div class="row"><span>B: infra first</span><div class="tr"><div class="fl" style="--w:28%;background:#91cf60"></div></div><span class="v">132</span></div>
-        <div class="row"><span>C: infill</span><div class="tr"><div class="fl" style="--w:93%;background:#e6c34a"></div></div><span class="v">439</span></div>
-        <div class="row"><span>D: saturated</span><div class="tr"><div class="fl" style="--w:100%;background:#fc8d59"></div></div><span class="v">471</span></div>
-        <div class="row"><span>No-build</span><div class="tr"><div class="fl" style="--w:31%;background:#7b5ea7"></div></div><span class="v">145</span></div>
+        <div class="row"><span>B: fix services first</span><div class="tr"><div class="fl" style="--w:28%;background:#91cf60"></div></div><span class="v">132</span></div>
+        <div class="row"><span>C, D: infill and access</span><div class="tr"><div class="fl" style="--w:100%;background:#fc8d59"></div></div><span class="v">910</span></div>
+        <div class="row"><span>No-build</span><div class="tr"><div class="fl" style="--w:16%;background:#7b5ea7"></div></div><span class="v">145</span></div>
       </div>
-      <p class="small">979 lakh m² of extra floor area is possible at FAR 4.0. Illustrative data.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-t="UC5 · For MoHUA">
-  <div><div class="kick">Use case 5 · What MoHUA can do with it</div><h2>Start TOD at a short list of stations, and fix pipes before raising FAR at the rest</h2></div>
-  <div>
-    <div class="ins">
-      <div class="card"><h3>Insight: one in eight cells is no-build</h3><p>145 of 1,249 cells near stations sit on floodplain, ridge or ASI zones. A blanket FAR 4.0 around every station would collide with these.</p></div>
-      <div class="card"><h3>Insight: infrastructure is the bottleneck</h3><p>132 cells have land and demand but weak water, sewer or power, twice the number that are ready. They need DJB and discom works before densifying.</p></div>
-      <div class="card"><h3>Insight: public land is the lever</h3><p>Naraina Vihar has 15.3 ha of public land in Class A. JLN Stadium, Shankar Vihar and Sarojini Nagar also rank high.</p></div>
-    </div>
-    <div class="ins" style="margin-top:12px">
-      <div class="card g"><h3>Pilot TOD notifications</h3><p>Pick the top Class A stations from the ranking for DDA influence-zone plans.</p></div>
-      <div class="card g"><h3>Infrastructure before FAR</h3><p>Class B stations get water, sewer and power upgrades first; IRI shows which gap to close.</p></div>
-      <div class="card g"><h3>Last-mile plans</h3><p>MCG shows where footpaths, crossings, feeder buses and bike docks are missing per station.</p></div>
+      <h3 style="margin-top:12px">What an officer can decide from it</h3>
+      <ul>
+        <li>Which stations to take up first for TOD plans.</li>
+        <li>Where water, sewer or power must be upgraded before more building is allowed.</li>
+        <li>Where footpaths, crossings and feeder buses are the real need.</li>
+        <li>Where higher FAR must not apply, because of monuments, forest or floodplain.</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- UC6 -->
-<section class="slide" data-t="UC6 · Question">
-  <div><div class="kick">Use case 6 · Utility Networks</div><h2>Where are water supply, sewerage and storm drainage failing together?</h2>
-  <p class="sub">Three networks run under the same streets. Planning them together saves digging twice and shows which gap dominates each area.</p></div>
-  <div class="scroll"><table>
-    <thead><tr><th>Layer (department)</th><th>Role</th><th>Why it is needed</th><th>What it does in the model</th></tr></thead>
-    <tbody>
-    <tr><td>Water pipes, WTP, UGR (DJB)</td><td><span class="tag P">Primary</span></td><td>Supply against the 150 lpcd norm</td><td>lpcd, coverage, pipe age, leaks and low pressure → water gap (WGI); UGR command balance</td></tr>
-    <tr><td>Sewer lines, SPS, STP (DJB)</td><td><span class="tag P">Primary</span></td><td>Who is connected and whether the plant can take more</td><td>Coverage, aged sewer, blockages, STP overload → sewer gap (SGI)</td></tr>
-    <tr><td>Storm drains (PWD, MCD, I&amp;FC)</td><td><span class="tag P">Primary</span></td><td>Capacity vs 50 mm/hr design rain</td><td>Runoff vs drain capacity, silt → storm gap (DGI)</td></tr>
-    <tr><td>Water logging locations</td><td><span class="tag S">Support</span></td><td>Proof of where drains fail</td><td>Logging count → DGI</td></tr>
-    <tr><td>Population, buildings, imperviousness</td><td><span class="tag S">Support</span></td><td>Demand and runoff</td><td>Demand MLD, runoff coefficient</td></tr>
-    <tr><td>Road network, wards</td><td><span class="tag X">Context</span></td><td>Lengths and reporting units</td><td>Pipe km estimate, ward roll-up</td></tr>
-    </tbody></table></div>
+<section class="slide" data-t="Utilities · The question">
+  <div><div class="kick">Water, sewer and drainage</div><h2>Where are water supply, sewerage and storm drainage falling short, and what work is needed?</h2>
+  <p class="sub">Three networks run under the same streets. Looking at them together shows which problem is the main one in each area, so a road is dug once, not three times.</p></div>
+  <div class="two">
+    <div class="scroll"><table>
+      <thead><tr><th>Department data</th><th>What it tells us</th></tr></thead>
+      <tbody>
+      <tr><td>Water pipelines, treatment plants, Underground Reservoirs (UGR), DJB</td><td>Water reaching each area, in litres per person per day (lpcd), against the norm of 150</td></tr>
+      <tr><td>Pipe age, leaks, low-pressure complaints</td><td>Where the network is old or failing</td></tr>
+      <tr><td>Sewer lines, pumping stations, treatment plants</td><td>Who is connected, and whether the plant can take more</td></tr>
+      <tr><td>Storm drains of PWD, MCD and I&amp;FC</td><td>Whether drains can carry heavy rain of 50 mm an hour</td></tr>
+      <tr><td>Water-logging spots</td><td>Where drains already fail</td></tr>
+      <tr><td>Population and built-up area</td><td>How much water is needed and how much rain runs off</td></tr>
+      </tbody></table></div>
+    <div class="reel" data-frames="uc6_03_lpcd|Water supply per person;uc6_04_sgi|Sewerage gap;uc6_05_dgi|Storm-drain gap"></div>
+  </div>
 </section>
 
-<section class="slide" data-t="UC6 · Method">
-  <div><div class="kick">Use case 6 · Method</div><h2>Three gap indices, one utility service gap, and a bill of quantities</h2></div>
+<section class="slide" data-t="Utilities · How">
+  <div><div class="kick">Water, sewer and drainage · How the platform answers it</div><h2>Three gap scores per square, one overall rating, and the work needed</h2></div>
   <div class="two even">
     <div>
-      <div class="formula">USGI = 0.40·WGI + 0.35·SGI + 0.25·DGI</div>
-      <div class="bars">
-        <div class="row"><span>Water gap (WGI)</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">0.40</span></div>
-        <div class="row"><span>Sewer gap (SGI)</span><div class="tr"><div class="fl" style="--w:88%"></div></div><span class="v">0.35</span></div>
-        <div class="row"><span>Storm gap (DGI)</span><div class="tr"><div class="fl" style="--w:63%"></div></div><span class="v">0.25</span></div>
+      <div class="ins" style="grid-template-columns:minmax(0,1fr)">
+        <div class="card"><h3>Water gap</h3><p>Supply below the norm, areas without pipes, old pipes, leaks and low pressure.</p></div>
+        <div class="card"><h3>Sewer gap</h3><p>Areas without sewers, overloaded plants, old sewers, blockages and overflows.</p></div>
+        <div class="card"><h3>Drainage gap</h3><p>Drains too small for heavy rain, water-logging, silt.</p></div>
       </div>
-      <div class="card" style="margin-top:12px">
-        <p><b>WGI</b> supply deficit 35%, coverage 25%, aged pipes 20%, leaks / pressure 20%</p>
-        <p><b>SGI</b> coverage 40%, STP overload 20%, aged sewer 20%, blockage / overflow 20%</p>
-        <p><b>DGI</b> capacity deficit 40%, water logging 35%, silt 25%</p>
-        <p style="margin:0"><b>Quantities</b>: uncovered road length → new mains and sewers; aged share → replacement; storage deficit → UGR ML; drain deficit → augmentation km.</p>
-      </div>
+      <div class="card" style="margin-top:12px"><p style="margin:0">From these, the platform works out the quantity of work per square: kilometres of new mains and sewers, pipes to replace, drains to clean or widen, and extra water storage.</p></div>
     </div>
-    <div class="reel" data-frames="uc6_02_wgi|Water Gap Index;uc6_03_lpcd|Supply in lpcd vs 150 norm;uc6_04_sgi|Sewer Gap Index;uc6_05_dgi|Storm-drain Gap Index;uc6_06_dominant|Dominant gap per cell;uc6_01_class|Utility service gap class"></div>
+    <div class="reel" data-frames="uc6_02_wgi|Water gap;uc6_04_sgi|Sewer gap;uc6_05_dgi|Drainage gap;uc6_06_dominant|Main problem in each square;uc6_01_class|Overall utility rating"></div>
   </div>
 </section>
 
-<section class="slide" data-t="UC6 · Results">
-  <div><div class="kick">Use case 6 · Results</div><h2>76.7 lakh people get under 100 lpcd, and sewerage is the largest gap</h2></div>
+<section class="slide" data-t="Utilities · What it shows">
+  <div><div class="kick">Water, sewer and drainage · What the platform can show</div><h2>It can show the main problem in every area, and the work it will take</h2></div>
   <div class="two">
-    <div class="reel" data-frames="uc6_01_class|Gap class: 305 Critical, 611 High;uc6_06_dominant|Sewerage dominates 2,991 cells;uc6_07_top|Top 100 cells with action quantities;uc6_03_lpcd|Average supply 127 lpcd"></div>
+    <div class="reel" data-frames="uc6_06_dominant|Main problem: water, sewer or drainage;uc6_07_top|Worst areas, with the work each needs;uc6_01_class|Overall rating"></div>
     <div>
+      <p class="small" style="margin:0 0 8px">Example output on illustrative data.</p>
       <div class="kpis">
-        <div class="kpi"><b data-n="127">0</b><span>lpcd average supply</span></div>
-        <div class="kpi"><b data-n="76.7" data-d="1">0</b><span>lakh below 100 lpcd</span></div>
-        <div class="kpi"><b data-n="4254">0</b><span>cells where runoff beats drains</span></div>
-        <div class="kpi"><b data-n="305">0</b><span>Critical cells</span></div>
-        <div class="kpi"><b data-n="2991">0</b><span>cells where sewerage is the main gap</span></div>
-        <div class="kpi"><b data-n="17">0</b><span>UGR areas in severe deficit</span></div>
+        <div class="kpi"><b data-n="76.7" data-d="1">0</b><span>lakh people below 100 lpcd</span></div>
+        <div class="kpi"><b data-n="2991">0</b><span>squares where sewerage is the main gap</span></div>
+        <div class="kpi"><b data-n="17">0</b><span>reservoir areas short of water</span></div>
       </div>
-      <h3 style="margin-top:14px">Bill of quantities</h3>
+      <h3 style="margin-top:12px">Work needed in the worst areas</h3>
       <div class="bars wide">
-        <div class="row"><span>New sewer</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">2,246 km</span></div>
+        <div class="row"><span>New sewers</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">2,246 km</span></div>
         <div class="row"><span>New water mains</span><div class="tr"><div class="fl" style="--w:97%"></div></div><span class="v">2,177 km</span></div>
-        <div class="row"><span>Drain desilting</span><div class="tr"><div class="fl" style="--w:14%"></div></div><span class="v">307 km</span></div>
-        <div class="row"><span>Drain augmentation</span><div class="tr"><div class="fl" style="--w:9%"></div></div><span class="v">196 km</span></div>
-        <div class="row"><span>Pipe replacement</span><div class="tr"><div class="fl" style="--w:7%"></div></div><span class="v">167 km</span></div>
+        <div class="row"><span>Drain cleaning</span><div class="tr"><div class="fl" style="--w:14%"></div></div><span class="v">307 km</span></div>
+        <div class="row"><span>Drain widening</span><div class="tr"><div class="fl" style="--w:9%"></div></div><span class="v">196 km</span></div>
       </div>
-      <p class="small">Plus 58.7 ML of new storage. Illustrative data.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-t="UC6 · For MoHUA">
-  <div><div class="kick">Use case 6 · What MoHUA can do with it</div><h2>Lay water and sewer together in the same streets, and size storage by UGR</h2></div>
-  <div>
-    <div class="ins">
-      <div class="card"><h3>Insight: sewerage is the biggest gap</h3><p>It dominates 2,991 cells, against 2,133 for water and 940 for storm drainage. The same colonies appear in UC1, so one sewer programme serves both.</p></div>
-      <div class="card"><h3>Insight: storage, not only pipes</h3><p>17 UGR command areas are in severe deficit and 45 more in deficit; 53 are adequate. New storage goes to the first 17.</p></div>
-      <div class="card"><h3>Insight: drains are too small almost everywhere</h3><p>In 4,254 cells the 50 mm/hr runoff exceeds drain capacity. Desilting 307 km comes before augmenting 196 km.</p></div>
-    </div>
-    <div class="ins" style="margin-top:12px">
-      <div class="card g"><h3>Ward-level work plans</h3><p>Ward-level quantities of mains, sewers, storage and drains feed water and sewer action plans.</p></div>
-      <div class="card g"><h3>One dig, three networks</h3><p>Cells with two or more gaps are packaged as combined works to avoid re-cutting roads.</p></div>
-      <div class="card g"><h3>Track progress</h3><p>Re-run with updated layers each quarter and watch Critical cells fall.</p></div>
+      <h3 style="margin-top:12px">What an officer can decide from it</h3>
+      <ul>
+        <li>Which wards need water, sewer and drain work in one combined package.</li>
+        <li>Which reservoir areas need more storage first.</li>
+        <li>Where cleaning drains before the monsoon is enough, and where they must be rebuilt.</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- DASHBOARD -->
 <section class="slide" data-t="Dashboard">
-  <div><div class="kick">The dashboard</div><h2>Change a weight and the whole city re-ranks in a second</h2></div>
+  <div><div class="kick">The dashboard</div><h2>An officer can change priorities in a meeting and see the city re-rank at once</h2></div>
   <div class="two">
-    <div class="reel" data-speed="900" data-frames="uc1_w_9|Weights: default;uc1_w_10|Pollution weight up;uc1_w_11|Flood weight up;uc1_w_12|Treatment gap weight up;uc1_w_13|Recharge weight up"></div>
+    <div class="reel" data-speed="900" data-frames="uc1_w_9|Balanced priorities;uc1_w_10|Pollution counts most;uc1_w_11|Flooding counts most;uc1_w_12|Treatment gap counts most;uc1_w_13|Groundwater counts most"></div>
     <div class="card">
       <ul>
-        <li><b>Headline numbers</b> for each use case at the top.</li>
-        <li><b>Live charts</b>: STP load, drain pollution, station ranking, works needed. Click a bar to zoom the map.</li>
-        <li><b>Weight sliders</b> re-score every cell live, so officers can test priorities in a meeting.</li>
-        <li><b>Click a cell</b> for its score, components and recommended actions.</li>
-        <li><b>Department layers</b> on demand: drains, STPs, flood levels, metro, land parcels.</li>
-        <li><b>Exports</b> to Excel and GIS (GeoJSON).</li>
+        <li><b>Key numbers</b> for each question, always on top.</li>
+        <li><b>Charts</b> of overloaded plants, polluted drains, top stations and work needed. Click a bar to go to that place on the map.</li>
+        <li><b>Priority sliders</b>: decide how much pollution, flooding or water shortage should count, and the map updates.</li>
+        <li><b>Click any square</b> to see its rating, the reasons and the suggested action.</li>
+        <li><b>Department layers</b> such as drains, plants, flood levels, metro and land can be switched on.</li>
+        <li><b>Export</b> to Excel and to Geographic Information System (GIS) files for planning teams.</li>
       </ul>
     </div>
   </div>
 </section>
 
-
-<!-- DATA & NEXT -->
-<section class="slide" data-t="Data &amp; next steps">
-  <div><div class="kick">Data and next steps</div><h2>The method is ready; live PMGS layers turn it into Delhi's real picture</h2></div>
+<!-- NEXT -->
+<section class="slide" data-t="Going live">
+  <div><div class="kick">Taking it live</div><h2>With real department data, the same platform can show Delhi's actual picture</h2></div>
   <div class="two even">
     <div class="card">
-      <h3>Data in this demonstration</h3>
-      <ul>
-        <li><b>Open data</b>: Delhi boundary, 290 MCD wards, 70 railway stations (DataMeet).</li>
-        <li><b>Approximate</b>: Yamuna, 14 major drains, 20 STPs, metro lines and 199 stations, RRTS, ridge, ASI sites, from public maps.</li>
-        <li><b>Illustrative</b>: department attributes such as inflow, BOD, lpcd, FAR and pipe age. The numbers show how the method works; they are not Delhi's measured condition.</li>
-      </ul>
+      <h3>What is needed</h3>
+      <ol class="steps" style="margin:0">
+        <li>Departments share the map layers already listed for each question.</li>
+        <li>The layers are placed on the grid and the ratings refresh with real values.</li>
+        <li>MoHUA and the departments agree how much each factor should count.</li>
+        <li>The remaining five questions are added on the same grid; their data needs are already listed.</li>
+      </ol>
     </div>
     <div class="card">
-      <h3>Going live</h3>
-      <ol class="steps" style="margin:0">
-        <li>Departments share the listed layers and attributes from the requirement matrix.</li>
-        <li>Layers are summarised to the grid and the three tools refresh with real values.</li>
-        <li>MoHUA and the departments agree weights and thresholds.</li>
-        <li>UC2, UC3, UC4, UC7 and UC8 follow on the same grid; their layers are already mapped.</li>
-      </ol>
+      <h3>About this demonstration</h3>
+      <ul>
+        <li>City and ward boundaries and railway stations are from open public data.</li>
+        <li>River, drains, plants and metro lines are placed from public maps, approximately.</li>
+        <li>Department details such as sewage flow, water supply and building age are illustrative. The numbers show what the platform can do; they are not Delhi's measured condition.</li>
+      </ul>
     </div>
   </div>
 </section>
