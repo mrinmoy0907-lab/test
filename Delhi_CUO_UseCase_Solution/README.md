@@ -11,18 +11,41 @@ This package uses the Delhi PMGS layer list to deliver three things:
 
 ---
 
-## Quick start (Windows), hindi mein
+## Quick start: Windows company PC (private venv, no admin, no Node.js)
 
-1. ZIP ko PC par kisi folder mein **Extract** karein (e.g. `D:\Delhi_CUO_UseCase_Solution`).
-2. **`RUN_SOLUTION.bat`** par double-click karein.
-   * Pehli baar: `.venv` banega aur `numpy, pandas, shapely, openpyxl` install honge (internet chahiye, ~2-3 min).
-   * Phir pipeline chalegi (~1 min) aur browser mein **dashboard** khul jayega.
-3. Results dobara dekhne ke liye sirf **`OPEN_DASHBOARD.bat`** chalayein (Python ki zarurat nahi).
+The steps are the same as for the Pushkaralu and Nashik twins:
 
-> Python nahi hai? https://www.python.org/downloads/ se Python 3.9+ install karein aur **"Add python.exe to PATH"** tick karein.
-> ZIP mein results pehle se compute kiye hue hain, isliye Python ke bina bhi `OPEN_DASHBOARD.bat` kaam karega.
+1. **Python 3.10, 3.11, 3.12 or 3.13 (64-bit).** From python.org choose *Install for me only* (no admin needed) and tick
+   *Add python.exe to PATH*, or install it from the company software portal.
+   You can also copy a Python folder named `Python313` next to this folder, or run `set DL_PYTHON=C:\path\python.exe` in the same window.
+2. Unzip the download, e.g. to `C:\Users\<you>\Delhi_CUO_UseCase_Solution`. Avoid slow OneDrive-synced folders.
+3. Double-click **`run.bat`**.
+   * The first run creates a private virtual environment `.venv` in this folder and installs
+     `numpy, pandas, shapely, openpyxl` into it (~60 MB, 1-3 min). Nothing is installed system-wide.
+   * The analysis then runs (~1 min) and the dashboard opens at **http://localhost:8050**.
+     Keep the black window open. Closing it stops the dashboard.
+   * Packages are reinstalled only when `requirements.txt` changes. Later runs need no internet.
+4. `run.bat view` only opens the dashboard with the last results, without re-running the analysis.
+   **`OPEN_DASHBOARD.bat`** opens the pre-computed results directly, without Python.
 
-Linux / macOS: `./run_linux_mac.sh`
+**Behind a company proxy:** if the package download fails, run these in the same window
+`set HTTPS_PROXY=http://proxy:8080` and `set HTTP_PROXY=http://proxy:8080`, then run `run.bat` again.
+For certificate errors: `.venv\Scripts\python -m pip config set global.cert C:\path\company-ca.pem`.
+
+**Offline install** (no access to PyPI): on any PC with internet and the *same Python version*, run
+`download_wheels.bat` (or `py -3.12 -m pip download -r requirements.txt -d wheels --only-binary=:all: --platform win_amd64`).
+Copy the `wheels` folder next to `run.bat` on the offline PC. `run.bat` then installs only from that folder.
+
+Manual equivalent of `run.bat`:
+
+```bat
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python src\run_all.py --no-browser
+.venv\Scripts\python src\serve.py 8050
+```
+
+Linux / macOS: `./run_linux_mac.sh` (or `./run_linux_mac.sh view`)
 
 ---
 
@@ -30,8 +53,9 @@ Linux / macOS: `./run_linux_mac.sh`
 
 ```
 Delhi_CUO_UseCase_Solution/
-├── RUN_SOLUTION.bat            <- one-click: setup + run + open dashboard
-├── OPEN_DASHBOARD.bat          <- open last results only
+├── run.bat                     <- one-click: private .venv + run + dashboard on localhost:8050
+├── OPEN_DASHBOARD.bat          <- open last results directly (no Python)
+├── download_wheels.bat         <- prepare "wheels" folder for an offline PC
 ├── run_linux_mac.sh
 ├── config.json                 <- weights, thresholds, unit costs, simulation sizes (edit & re-run)
 ├── requirements.txt

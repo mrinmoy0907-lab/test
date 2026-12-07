@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit weights / thresholds and re-run RUN_SOLUTION.bat. Weights inside each block should add to 1.",
+  "_comment": "Edit weights / thresholds and re-run run.bat. Weights inside each block should add to 1.",
   "random_seed": 42,
   "population_total_2026": 23000000,
   "n_slum_uc": 420,

@@ -1,5 +1,5 @@
 """
-One-click pipeline (called by RUN_SOLUTION.bat):
+One-click pipeline (called by run.bat):
   1. Use-case x layer x attribute mapping Excel
   2. National Spatial Grid + simulated Delhi layers
   3. UC1 River & Watershed, UC5 TOD & Metro, UC6 Utility Networks
