@@ -30,6 +30,7 @@
   const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" });
   const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap &copy; CARTO" });
   carto.addTo(map);
+  window.NSG_MAP = map;
   L.control.layers({ "Light (CARTO)": carto, "OpenStreetMap": osm, "No basemap (offline)": L.layerGroup() }, {}, { position: "topright" }).addTo(map);
   L.control.scale({ imperial: false }).addTo(map);
   const renderer = L.canvas({ padding: 0.3 });

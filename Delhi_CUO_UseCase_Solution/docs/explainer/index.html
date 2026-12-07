@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi CUO Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a briefing deck for MoHUA officers, clear and confident
+   IDEA a city-planning control board: every slide is one sheet of the 500 m grid
+   PICTURE live dashboard frames cycling like a GIF, beside the explanation
+   COLOUR ice ground, deep ink, hot pink accent; class colours from the dashboard
+   TYPE Space Grotesk titles + Inter text
+   LAYOUT one slide per screen: title across the top, picture left, story right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--mute:light-dark(#3d5a66,#9cc0cc);--card:light-dark(#ffffff,#0c3040);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--c:#d7191c;--h:#fd8d3c;--m:#fecc5c;--l:#a6d96a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,64px)}
+h2{font-size:clamp(26px,3.2vw,42px)}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:clamp(18px,3.2vw,48px) max(4vw,16px) 70px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:18px;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s,transform .5s,visibility .5s;overflow:auto}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.back{transform:translateX(-40px)}
+.kick{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:6px}
+.sub{color:var(--mute);font-size:17px;margin-top:8px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.reel{position:relative;aspect-ratio:1440/860;border-radius:10px;overflow:hidden;background:#0b2230;border:1px solid var(--line);box-shadow:0 8px 24px rgba(6,34,46,.18)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.reel img.on{opacity:1}
+.reel .cap{position:absolute;left:10px;bottom:10px;background:rgba(6,34,46,.88);color:#fff;font-size:14px;padding:6px 10px;border-radius:6px;max-width:80%}
+.reel .dots{position:absolute;right:10px;bottom:12px;display:flex;gap:4px}
+.reel .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
+.reel .dots i.on{background:var(--acc)}
+.reel .rec{position:absolute;right:10px;top:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 clamp(24px,2.6vw,34px)/1.05 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td:first-child{font-weight:600}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;white-space:nowrap}
+.P{background:#ffd6e6;color:#8a0036}.S{background:#d7ecf3;color:#0b4f6c}.X{background:#ece2ff;color:#4a2a8a}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.bars .row{display:grid;grid-template-columns:11em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bars .tr{height:14px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:7px;overflow:hidden}
+.bars .fl{height:100%;width:0;background:var(--acc);border-radius:7px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.slide.on .bars .fl{width:var(--w)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.formula{font:500 15px/1.5 "Space Grotesk",monospace;background:color-mix(in srgb,var(--acc) 10%,var(--card));border-left:3px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.flow .st{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;opacity:0;transform:translateY(16px);transition:.5s}
+.slide.on .flow .st{opacity:1;transform:none}
+.flow .st b{font-family:"Space Grotesk",sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.flow .st small{color:var(--mute);font-size:13px;display:block}
+.flow .st .n{color:var(--acc);font-weight:700}
+.gridart{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;width:100%}
+.gridart i{aspect-ratio:1;border-radius:1px;background:var(--line);opacity:0;transform:scale(.3);transition:opacity .35s,transform .35s}
+.slide.on .gridart i{opacity:1;transform:none}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.ins .card{border-top:3px solid var(--acc)}
+.ins .card.g{border-top-color:#2a9d8f}
+.small{font-size:14px;color:var(--mute)}
+code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps.card{padding:16px 18px}
+.steps li{counter-increment:s;padding-left:40px;position:relative;margin-bottom:12px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;display:grid;place-items:center;font-size:14px}
+nav.bar{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;gap:10px;padding:0 max(4vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-top:1px solid var(--line);z-index:5}
+nav.bar button{min-width:44px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;padding:0 12px}
+nav.bar button:hover{border-color:var(--acc)}
+nav.bar button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav.bar .prog{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+nav.bar .prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+nav.bar .ct{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
+nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px Inter,sans-serif;max-width:220px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media(max-width:900px){.two,.two.even{grid-template-columns:minmax(0,1fr)}.slide{padding-bottom:80px}nav.bar select{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.bars .row{grid-template-columns:8em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){.slide,.reel img,.flow .st,.gridart i,.bars .fl{transition:none}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 TITLE -->
+<section class="slide" data-t="Title">
+  <div>
+    <div class="kick">Ministry of Housing &amp; Urban Affairs · City Urban Observatory</div>
+    <h1>Delhi on a 500 m National Spatial Grid: three use cases, working end to end</h1>
+    <p class="sub">PMGS layers from every department, combined cell by cell into decisions: where to clean the river first, where to densify around metro, and which pipes and drains to fix.</p>
+  </div>
+  <div class="two">
+    <div class="reel" data-frames="uc1_01_class|Priority class per grid cell (UC1);uc5_02_class|TOD class around 207 stations (UC5);uc6_01_class|Utility gap class (UC6);map_01_uc1|Use case to PMGS layer mapping"></div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><b data-n="6064">0</b><span>grid cells of 500 m</span></div>
+        <div class="kpi"><b data-n="1481">0</b><span>km² of NCT Delhi</span></div>
+        <div class="kpi"><b data-n="8">0</b><span>use cases mapped</span></div>
+        <div class="kpi"><b data-n="3">0</b><span>use cases built</span></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="gridart" id="gridart"></div>
+        <p class="small" style="margin:8px 0 0">Every square is one grid cell. Each department layer is summarised into it, so water, sewer, metro and flood data can be added up in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 WHAT WE BUILT -->
+<section class="slide" data-t="What we built">
+  <div><div class="kick">Deliverables</div><h2>Three things, in one zip that runs on a company PC</h2></div>
+  <div class="two even">
+    <div class="ins" style="grid-template-columns:minmax(0,1fr)">
+      <div class="card"><h3>1. Layer mapping workbook</h3><p>All 8 CUO use cases against the 843 rows of the Delhi PMGS status list: which layer each use case needs, its role (primary, support, constraint, context), the exact attributes required, the grid indicator it feeds, and the data gaps.</p></div>
+      <div class="card"><h3>2. Simulated Delhi data</h3><p>Open boundaries (DataMeet wards, railway stations) plus 27 simulated department layers with realistic attributes, all summarised to 6,064 grid cells, 51 attributes per cell. Seeded, so every run gives the same numbers.</p></div>
+      <div class="card"><h3>3. Three working engines + dashboard</h3><p>UC1 River &amp; Watershed, UC5 TOD &amp; Metro, UC6 Utility Networks. Excel reports, QGIS GeoJSON and an interactive map with live weight sliders.</p></div>
+    </div>
+    <div class="reel" data-frames="map_01_uc1|Layer Mapping tab: UC1 layers and attributes;map_02_uc5|UC5 mapping with role and indicator;map_03_search|Search any layer across all 8 use cases"></div>
+  </div>
+</section>
+
+<!-- 3 PIPELINE -->
+<section class="slide" data-t="How it works">
+  <div><div class="kick">Method common to all three use cases</div><h2>From department layers to a ranked list of projects</h2>
+  <p class="sub">The same seven steps run for every use case. Only the layers, indicators and rules change.</p></div>
+  <div>
+    <div class="flow">
+      <div class="st" style="transition-delay:.05s"><b>PMGS layers</b><small>Points, lines, polygons from DJB, PWD, I&amp;FC, DMRC, DDA, MCD</small></div>
+      <div class="st" style="transition-delay:.2s"><b>500 m grid</b><small>Count, length, area share or nearest distance per cell</small></div>
+      <div class="st" style="transition-delay:.35s"><b>Indicators</b><small>Untreated BOD, lpcd, flood exposure, vacant land…</small></div>
+      <div class="st" style="transition-delay:.5s"><b>Indices</b><small>Min-max scaled to 0–1, weighted sum per theme</small></div>
+      <div class="st" style="transition-delay:.65s"><b>Composite</b><small>One score per cell (WPS, DPI, USGI)</small></div>
+      <div class="st" style="transition-delay:.8s"><b>Class</b><small><span class="n">Top 5%</span> Critical, next 10% High, next 25% Medium</small></div>
+      <div class="st" style="transition-delay:.95s"><b>Actions</b><small>Rule engine picks the intervention, quantity and unit cost; neighbours join into projects</small></div>
+    </div>
+    <div class="two even" style="margin-top:18px">
+      <div class="card"><h3>Why a grid and not ward boundaries?</h3><ul><li>Every cell has the same size, so scores are comparable across Delhi.</li><li>Layers from different departments meet in one table without boundary disputes.</li><li>Cells roll up to wards, zones, STP or UGR command areas whenever needed.</li></ul></div>
+      <div class="card"><h3>Transparent and adjustable</h3><ul><li>Weights, thresholds and unit costs sit in <code>config.json</code>.</li><li>Dashboard sliders re-score all 6,064 cells live.</li><li>Every cell shows the components behind its score.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- UC1 -->
+<section class="slide" data-t="UC1 · Question">
+  <div><div class="kick">Use case 1 · River &amp; Watershed Management</div><h2>Where should money go first to clean the Yamuna and cut flood risk?</h2>
+  <p class="sub">Delhi treats only part of its sewage; drains carry the rest to the river. Floods and waterlogging hit the same low areas each monsoon, while groundwater keeps falling.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Layer (department)</th><th>Role</th><th>Why it is needed</th><th>What it does in the model</th></tr></thead>
+    <tbody>
+    <tr><td>STP (DJB)</td><td><span class="tag P">Primary</span></td><td>Capacity vs actual inflow decides how much sewage goes untreated</td><td>Capacity-weighted command areas; inflow, utilisation, bypass MLD → treatment gap index (TGI)</td></tr>
+    <tr><td>Sewer network + population</td><td><span class="tag P">Primary</span></td><td>Unsewered people are the source of untreated load</td><td>Sewage = pop × 135 lpcd × 0.8; unsewered share → untreated BOD</td></tr>
+    <tr><td>1976 DMP natural drains</td><td><span class="tag P">Primary</span></td><td>Drains are the pathway from colonies to the river</td><td>Distance to drain, tapped / untapped, BOD t/day → pollution pathway</td></tr>
+    <tr><td>DSIIDC industrial areas, CETP</td><td><span class="tag S">Support</span></td><td>Industrial effluent adds load beyond domestic sewage</td><td>Industrial area share per cell → PLI component</td></tr>
+    <tr><td>Solid waste sites / GVP</td><td><span class="tag S">Support</span></td><td>Garbage dumped near drains chokes flow and pollutes</td><td>GVP count within 200 m of a drain → dumping score</td></tr>
+    <tr><td>Flood levels 205–212 m, SAR inundation</td><td><span class="tag P">Primary</span></td><td>Shows land the river actually reaches</td><td>Area share under each level + 2022/23 SAR extent → flood risk (FRI)</td></tr>
+    <tr><td>Water logging, storm drains</td><td><span class="tag S">Support</span></td><td>Urban flooding comes from drains too small for 50 mm/hr</td><td>Runoff vs drain capacity, logging points → FRI</td></tr>
+    <tr><td>Tube wells, RWH, ridge, O-zone</td><td><span class="tag X">Constraint</span></td><td>Where water can soak in and where it is being pulled out</td><td>Infiltration, open land, depth to water, extraction → recharge potential (GRP)</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="slide" data-t="UC1 · Method">
+  <div><div class="kick">Use case 1 · Method</div><h2>Four indices, one watershed priority score</h2></div>
+  <div class="two even">
+    <div>
+      <div class="formula">WPS = 0.35·PLI + 0.30·FRI + 0.20·TGI + 0.15·GRP</div>
+      <div class="bars">
+        <div class="row"><span>Pollution load (PLI)</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">0.35</span></div>
+        <div class="row"><span>Flood risk (FRI)</span><div class="tr"><div class="fl" style="--w:86%"></div></div><span class="v">0.30</span></div>
+        <div class="row"><span>Treatment gap (TGI)</span><div class="tr"><div class="fl" style="--w:57%"></div></div><span class="v">0.20</span></div>
+        <div class="row"><span>Recharge (GRP)</span><div class="tr"><div class="fl" style="--w:43%"></div></div><span class="v">0.15</span></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <p><b>PLI</b> untreated BOD 45%, industrial 20%, pathway to drain 20%, dumping near drain 15%</p>
+        <p><b>FRI</b> flood-level exposure 30%, waterlogging 25%, SAR observed 20%, drain deficit 15%, imperviousness 10%</p>
+        <p><b>GRP</b> infiltration 30%, open land 25%, water-table stress 25%, extraction 10%, RWH gap 10%</p>
+        <p style="margin:0"><b>Rules</b> pick the main action per cell: sewer extension, STP augmentation, interception of untapped drain, storm drain, floodplain protection or recharge. Touching cells with the same action become one project with a cost.</p>
+      </div>
+    </div>
+    <div class="reel" data-frames="uc1_02_pli|Pollution Load Index;uc1_03_tgi|Treatment Gap Index;uc1_04_fri|Flood Risk Index;uc1_05_fri_wl|Flood risk with water-logging points;uc1_06_grp|Groundwater Recharge Potential;uc1_01_class|Combined: watershed priority class"></div>
+  </div>
+</section>
+
+<section class="slide" data-t="UC1 · Results">
+  <div><div class="kick">Use case 1 · Results</div><h2>1,394 MLD reaches the river untreated, and 296 projects would fix most of it</h2></div>
+  <div class="two">
+    <div class="reel" data-frames="uc1_01_class|Priority class: 307 Critical, 607 High;uc1_07_project|Primary project per grid;uc1_08_projzoom|Project P001: sewer extension, Rohini;uc1_09_stp|STP gap table: overloaded plants;uc1_10_info|Click a cell: components and actions"></div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><b data-n="2484">0</b><span>MLD sewage made</span></div>
+        <div class="kpi"><b data-n="1394">0</b><span>MLD untreated</span></div>
+        <div class="kpi"><b data-n="82.76" data-d="2">0</b><span>lakh people unsewered</span></div>
+        <div class="kpi"><b data-n="8">0</b><span>STPs overloaded</span></div>
+        <div class="kpi"><b data-n="296">0</b><span>projects</span></div>
+        <div class="kpi"><b data-p="₹" data-n="4273" data-s=" Cr">0</b><span>indicative cost</span></div>
+      </div>
+      <h3 style="margin-top:14px">Cost by project type</h3>
+      <div class="bars">
+        <div class="row"><span>Sewer extension (143)</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">3,400</span></div>
+        <div class="row"><span>Storm drain (37)</span><div class="tr"><div class="fl" style="--w:17%"></div></div><span class="v">570</span></div>
+        <div class="row"><span>STP, floodplain, recharge, interception (116)</span><div class="tr"><div class="fl" style="--w:9%"></div></div><span class="v">303</span></div>
+      </div>
+      <p class="small">₹ crore. Simulated data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="UC1 · For MoHUA">
+  <div><div class="kick">Use case 1 · What MoHUA can do with it</div><h2>Fund the sewers first: they carry 80% of the cost and most of the river load</h2></div>
+  <div>
+    <div class="ins">
+      <div class="card"><h3>Insight: sewers before plants</h3><p>143 sewer extension projects reach 26 lakh people. Building more STP capacity without them leaves plants under-fed in some areas and overloaded in others.</p></div>
+      <div class="card"><h3>Insight: four STPs drive the bypass</h3><p>Delhi Gate 239%, Yamuna Vihar 210%, Keshopur 183% (195.7 MLD bypass), Coronation Pillar 157%. Augment these or move their command areas to plants with headroom.</p></div>
+      <div class="card"><h3>Insight: three drains carry the heaviest load</h3><p>Najafgarh 64.6 t/day BOD, Shahdara 46.4 and Barapullah 45.3. Barapullah is still untapped, so interceptors there are a quick win.</p></div>
+    </div>
+    <div class="ins" style="margin-top:12px">
+      <div class="card g"><h3>Prioritise AMRUT / NMCG funding</h3><p>Rank DPRs by the WPS score and project list; P001 Rohini (26 cells, 1.92 lakh people, ₹267 Cr) leads.</p></div>
+      <div class="card g"><h3>Coordinate DJB, I&amp;FC and MCD</h3><p>One cell shows the sewer, drain and flood action together, so departments plan the same street once.</p></div>
+      <div class="card g"><h3>Protect recharge zones</h3><p>High GRP cells on the ridge and floodplain are where land-use controls and recharge shafts pay off.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UC5 -->
+<section class="slide" data-t="UC5 · Question">
+  <div><div class="kick">Use case 5 · TOD &amp; Metro Influence Zones</div><h2>Which metro stations are ready for transit-oriented densification, and what is missing at the rest?</h2>
+  <p class="sub">TOD policy allows FAR 4.0 near stations, but land, pipes and last-mile access decide whether it can actually happen.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Layer (department)</th><th>Role</th><th>Why it is needed</th><th>What it does in the model</th></tr></thead>
+    <tbody>
+    <tr><td>Metro stations, routes, RRTS</td><td><span class="tag P">Primary</span></td><td>Define the influence zones</td><td>Buffers of 500 m (intense), 800 m (standard), 2 km (extended); interchange and ridership → importance</td></tr>
+    <tr><td>Vacant / Govt / DDA land parcels</td><td><span class="tag P">Primary</span></td><td>Land is what makes redevelopment possible</td><td>Hectares of vacant + public land per cell → land availability</td></tr>
+    <tr><td>Buildings (FAR, age, condition)</td><td><span class="tag P">Primary</span></td><td>Gap between built and permitted FAR</td><td>FAR headroom × area → additional built-up area; old stock → renewal</td></tr>
+    <tr><td>Slums / JJ clusters</td><td><span class="tag S">Support</span></td><td>In-situ redevelopment opportunity</td><td>Slum share → DPI component</td></tr>
+    <tr><td>Water, sewer, STP, power</td><td><span class="tag P">Primary</span></td><td>Density needs pipes and capacity</td><td>lpcd, sewer coverage, STP and substation headroom → readiness (IRI)</td></tr>
+    <tr><td>Bus stops, IPT stands, footpaths, parking, EV, bikes</td><td><span class="tag S">Support</span></td><td>Riders must reach the station on foot or feeder</td><td>Counts and coverage → multimodal connectivity gap (MCG)</td></tr>
+    <tr><td>ASI monuments, ridge, floodplain</td><td><span class="tag X">Constraint</span></td><td>Places where height or building is restricted</td><td>Cells inside these are marked Constrained</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="slide" data-t="UC5 · Method">
+  <div><div class="kick">Use case 5 · Method</div><h2>Potential, readiness and access decide each zone's TOD class</h2></div>
+  <div class="two even">
+    <div>
+      <div class="formula">DPI = 0.30 land + 0.25 FAR headroom + 0.20 old stock + 0.15 slum + 0.10 station</div>
+      <div class="formula">IRI = 0.30 water + 0.25 sewer + 0.15 STP + 0.15 power + 0.15 drainage</div>
+      <div class="formula">MCG = 0.25 bus + 0.25 footpath + 0.20 parking/EV/bike + 0.15 IPT + 0.15 crossings</div>
+      <div class="card" style="margin-top:10px">
+        <table><thead><tr><th>Class</th><th>Meaning</th><th>Package</th></tr></thead><tbody>
+        <tr><td>A</td><td>High potential, infra ready</td><td>Notify TOD, allow FAR 4.0</td></tr>
+        <tr><td>B</td><td>High potential, infra gap</td><td>Upgrade water / sewer first</td></tr>
+        <tr><td>C</td><td>Medium potential</td><td>Access and street works</td></tr>
+        <tr><td>D</td><td>Low potential</td><td>Maintain, feeder buses</td></tr>
+        <tr><td>Constrained</td><td>ASI, ridge, floodplain</td><td>No densification</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="reel" data-frames="uc5_01_miz|Metro influence zones: 500 m / 800 m / 2 km;uc5_03_dpi|Development Potential Index;uc5_04_iri|Infrastructure Readiness Index;uc5_05_mcg|Multimodal Connectivity Gap;uc5_06_bua|Additional built-up area possible;uc5_02_class|TOD class A / B / C / D"></div>
+  </div>
+</section>
+
+<section class="slide" data-t="UC5 · Results">
+  <div><div class="kick">Use case 5 · Results</div><h2>85 lakh people live within 800 m of a station, and 134 cells are ready now</h2></div>
+  <div class="two">
+    <div class="reel" data-frames="uc5_02_class|TOD class per cell;uc5_07_station|Station ranking table;uc5_08_info|Click a cell: DPI, IRI, MCG and package;uc5_06_bua|Extra floor area by cell"></div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><b data-n="207">0</b><span>metro + RRTS stations</span></div>
+        <div class="kpi"><b data-n="1249">0</b><span>cells within 800 m</span></div>
+        <div class="kpi"><b data-n="85.17" data-d="2">0</b><span>lakh people in zone</span></div>
+        <div class="kpi"><b data-n="528.7" data-d="1">0</b><span>ha vacant + public land</span></div>
+      </div>
+      <h3 style="margin-top:14px">Cells by TOD class</h3>
+      <div class="bars">
+        <div class="row"><span>A: ready</span><div class="tr"><div class="fl" style="--w:33%;background:#1a9641"></div></div><span class="v">134</span></div>
+        <div class="row"><span>B: needs infra</span><div class="tr"><div class="fl" style="--w:71%;background:#fd8d3c"></div></div><span class="v">292</span></div>
+        <div class="row"><span>Constrained</span><div class="tr"><div class="fl" style="--w:100%;background:#7b5ea7"></div></div><span class="v">410</span></div>
+      </div>
+      <p class="small">979 lakh m² of extra floor area is possible at FAR 4.0. Simulated data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="UC5 · For MoHUA">
+  <div><div class="kick">Use case 5 · What MoHUA can do with it</div><h2>Start TOD at a short list of stations, and fix pipes before FAR at the rest</h2></div>
+  <div>
+    <div class="ins">
+      <div class="card"><h3>Insight: a third of zone cells are constrained</h3><p>410 of 1,249 cells fall on ASI, ridge or floodplain land. A blanket FAR 4.0 around every station would collide with these.</p></div>
+      <div class="card"><h3>Insight: infrastructure is the bottleneck</h3><p>292 cells have land and demand but weak water, sewer or power. They need DJB and discom works before densifying.</p></div>
+      <div class="card"><h3>Insight: public land is the lever</h3><p>Naraina Vihar has 15.3 ha of public land in Class A. JLN Stadium, Shankar Vihar and Sarojini Nagar also rank high.</p></div>
+    </div>
+    <div class="ins" style="margin-top:12px">
+      <div class="card g"><h3>Pilot TOD notifications</h3><p>Pick the top Class A stations from the ranking for DDA influence-zone plans.</p></div>
+      <div class="card g"><h3>Link funding to readiness</h3><p>Tie AMRUT and value-capture money to the IRI gap of Class B stations.</p></div>
+      <div class="card g"><h3>Last-mile plans</h3><p>MCG shows where footpaths, crossings, feeder buses and bike docks are missing per station.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UC6 -->
+<section class="slide" data-t="UC6 · Question">
+  <div><div class="kick">Use case 6 · Utility Networks</div><h2>Where are water supply, sewerage and storm drainage failing together?</h2>
+  <p class="sub">Three networks run under the same streets. Planning them together saves digging twice and shows which gap dominates each area.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Layer (department)</th><th>Role</th><th>Why it is needed</th><th>What it does in the model</th></tr></thead>
+    <tbody>
+    <tr><td>Water pipes, WTP, UGR (DJB)</td><td><span class="tag P">Primary</span></td><td>Supply against the 150 lpcd norm</td><td>lpcd, coverage, pipe age, leaks and low pressure → water gap (WGI); UGR command balance</td></tr>
+    <tr><td>Sewer lines, SPS, STP (DJB)</td><td><span class="tag P">Primary</span></td><td>Who is connected and whether the plant can take more</td><td>Coverage, aged sewer, blockages, STP overload → sewer gap (SGI)</td></tr>
+    <tr><td>Storm drains (PWD, MCD, I&amp;FC)</td><td><span class="tag P">Primary</span></td><td>Capacity vs 50 mm/hr design rain</td><td>Runoff vs drain capacity, silt → storm gap (DGI)</td></tr>
+    <tr><td>Water logging locations</td><td><span class="tag S">Support</span></td><td>Proof of where drains fail</td><td>Logging count → DGI</td></tr>
+    <tr><td>Population, buildings, imperviousness</td><td><span class="tag S">Support</span></td><td>Demand and runoff</td><td>Demand MLD, runoff coefficient</td></tr>
+    <tr><td>Road network, wards</td><td><span class="tag X">Context</span></td><td>Lengths and reporting units</td><td>Pipe km estimate, ward roll-up</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="slide" data-t="UC6 · Method">
+  <div><div class="kick">Use case 6 · Method</div><h2>Three gap indices, one utility service gap, and a bill of quantities</h2></div>
+  <div class="two even">
+    <div>
+      <div class="formula">USGI = 0.40·WGI + 0.35·SGI + 0.25·DGI</div>
+      <div class="bars">
+        <div class="row"><span>Water gap (WGI)</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">0.40</span></div>
+        <div class="row"><span>Sewer gap (SGI)</span><div class="tr"><div class="fl" style="--w:88%"></div></div><span class="v">0.35</span></div>
+        <div class="row"><span>Storm gap (DGI)</span><div class="tr"><div class="fl" style="--w:63%"></div></div><span class="v">0.25</span></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <p><b>WGI</b> supply deficit 35%, coverage 25%, aged pipes 20%, leaks / pressure 20%</p>
+        <p><b>SGI</b> coverage 40%, STP overload 20%, aged sewer 20%, blockage / overflow 20%</p>
+        <p><b>DGI</b> capacity deficit 40%, water logging 35%, silt 25%</p>
+        <p style="margin:0"><b>Quantities</b>: uncovered road length → new mains and sewers; aged share → replacement; storage deficit → UGR ML; drain deficit → augmentation km. Unit rates from <code>config.json</code>.</p>
+      </div>
+    </div>
+    <div class="reel" data-frames="uc6_02_wgi|Water Gap Index;uc6_03_lpcd|Supply in lpcd vs 150 norm;uc6_04_sgi|Sewer Gap Index;uc6_05_dgi|Storm-drain Gap Index;uc6_06_dominant|Dominant gap per cell;uc6_01_class|Utility service gap class"></div>
+  </div>
+</section>
+
+<section class="slide" data-t="UC6 · Results">
+  <div><div class="kick">Use case 6 · Results</div><h2>76.7 lakh people get under 100 lpcd; closing all three gaps costs about ₹6,595 Cr</h2></div>
+  <div class="two">
+    <div class="reel" data-frames="uc6_01_class|Gap class: 305 Critical, 611 High;uc6_06_dominant|Sewerage dominates 2,991 cells;uc6_07_top|Top 100 cells with action quantities;uc6_03_lpcd|Average supply 127 lpcd"></div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><b data-n="127">0</b><span>lpcd average supply</span></div>
+        <div class="kpi"><b data-n="76.7" data-d="1">0</b><span>lakh below 100 lpcd</span></div>
+        <div class="kpi"><b data-n="4254">0</b><span>cells where runoff beats drains</span></div>
+        <div class="kpi"><b data-p="₹" data-n="6595" data-s=" Cr">0</b><span>indicative cost</span></div>
+      </div>
+      <h3 style="margin-top:14px">Bill of quantities</h3>
+      <div class="bars">
+        <div class="row"><span>New sewer</span><div class="tr"><div class="fl" style="--w:100%"></div></div><span class="v">2,246 km</span></div>
+        <div class="row"><span>New water mains</span><div class="tr"><div class="fl" style="--w:97%"></div></div><span class="v">2,177 km</span></div>
+        <div class="row"><span>Drain desilting</span><div class="tr"><div class="fl" style="--w:14%"></div></div><span class="v">307 km</span></div>
+        <div class="row"><span>Drain augmentation</span><div class="tr"><div class="fl" style="--w:9%"></div></div><span class="v">196 km</span></div>
+        <div class="row"><span>Pipe replacement</span><div class="tr"><div class="fl" style="--w:7%"></div></div><span class="v">167 km</span></div>
+      </div>
+      <p class="small">Plus 58.7 ML of new storage. Simulated data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="UC6 · For MoHUA">
+  <div><div class="kick">Use case 6 · What MoHUA can do with it</div><h2>Lay water and sewer together in the same streets, and size storage by UGR</h2></div>
+  <div>
+    <div class="ins">
+      <div class="card"><h3>Insight: sewerage is the biggest gap</h3><p>It dominates 2,991 cells, against 2,133 for water and 940 for storm drainage. The same colonies appear in UC1, so one sewer programme serves both.</p></div>
+      <div class="card"><h3>Insight: storage, not only pipes</h3><p>17 UGR command areas are in severe deficit and 45 more in deficit; 53 are adequate. New storage goes to the first 17.</p></div>
+      <div class="card"><h3>Insight: drains are too small almost everywhere</h3><p>In 4,254 cells the 50 mm/hr runoff exceeds drain capacity. Desilting 307 km is the cheap first step before augmentation.</p></div>
+    </div>
+    <div class="ins" style="margin-top:12px">
+      <div class="card g"><h3>AMRUT 2.0 action plans</h3><p>Ward-level quantities and cost go straight into state water action plans.</p></div>
+      <div class="card g"><h3>One dig, three networks</h3><p>Cells with two or more gaps are packaged as combined works to avoid re-cutting roads.</p></div>
+      <div class="card g"><h3>Track progress</h3><p>Re-run with updated layers each quarter and watch Critical cells fall.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="slide" data-t="Dashboard">
+  <div><div class="kick">The dashboard</div><h2>Change a weight and the whole city re-ranks in a second</h2></div>
+  <div class="two">
+    <div class="reel" data-speed="900" data-frames="uc1_w_9|Weights: default;uc1_w_10|Pollution weight up;uc1_w_11|Flood weight up;uc1_w_12|Treatment gap weight up;uc1_w_13|Recharge weight up"></div>
+    <div class="card">
+      <ul>
+        <li><b>Use case tabs</b> for UC1, UC5, UC6 and the Layer Mapping of all 8.</li>
+        <li><b>Indicator picker</b>: class, composite, each index and raw metrics.</li>
+        <li><b>Weight sliders</b> re-score every cell live, so officers can test priorities in a meeting.</li>
+        <li><b>Click a cell</b> to see components, recommended actions and all 51 attributes.</li>
+        <li><b>Sortable tables</b>: projects, STP gap, drains, stations, UGR command, wards. Click a row to zoom.</li>
+        <li><b>Reference layers</b>: drains, STPs, flood levels, metro, land parcels and more.</li>
+        <li><b>Exports</b>: Excel reports and GeoJSON for QGIS in <code>output/</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RUN -->
+<section class="slide" data-t="Run it">
+  <div><div class="kick">Running on a company PC</div><h2>Unzip, double-click <code style="font-size:inherit">run.bat</code>, wait a minute</h2></div>
+  <div class="two even">
+    <ol class="steps card">
+      <li>Python 3.10–3.13 installed "for me only" (no admin), or a <code>Python313</code> folder next to the solution.</li>
+      <li>Unzip <code>Delhi_CUO_UseCase_Solution.zip</code> outside OneDrive.</li>
+      <li>Double-click <code>run.bat</code>. It makes a private <code>.venv</code> and installs numpy, pandas, shapely, openpyxl once.</li>
+      <li>The analysis runs (~1 min) and the dashboard opens at <code>http://localhost:8050</code>.</li>
+      <li><code>run.bat view</code> or <code>OPEN_DASHBOARD.bat</code> opens the last results without re-running.</li>
+    </ol>
+    <div class="card">
+      <h3>Behind the company proxy</h3>
+      <p><code>set HTTPS_PROXY=http://proxy:8080</code> then run again. For certificate errors, point pip at the company CA file.</p>
+      <h3 style="margin-top:12px">No internet at all</h3>
+      <p>Run <code>download_wheels.bat</code> on a PC with internet and copy the <code>wheels</code> folder across.</p>
+      <h3 style="margin-top:12px">Change assumptions</h3>
+      <p>Edit weights, thresholds and unit costs in <code>config.json</code> and run again.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DATA & NEXT -->
+<section class="slide" data-t="Data &amp; next steps">
+  <div><div class="kick">Data honesty and next steps</div><h2>The method is real; the attribute values are simulated until PMGS layers arrive</h2></div>
+  <div class="two even">
+    <div class="card">
+      <h3>What is real and what is simulated</h3>
+      <ul>
+        <li><b>Open data</b>: Delhi boundary, 290 MCD wards, 70 railway stations (DataMeet).</li>
+        <li><b>Approximate</b>: Yamuna, 14 major drains, 20 STPs, metro lines and 199 stations, RRTS, ridge, ASI sites, from public maps.</li>
+        <li><b>Simulated</b> (seed 42): every attribute such as inflow, BOD, lpcd, FAR, pipe age. Numbers in this deck show how the method works, not Delhi's actual condition.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>To go live</h3>
+      <ol class="steps" style="margin:0">
+        <li>Departments export layers as GeoJSON with the attribute names in the mapping workbook.</li>
+        <li>Drop them in <code>data/simulated/</code> and summarise networks to <code>grid_base.csv</code>.</li>
+        <li>Run <code>run_all.py --only uc1 uc5 uc6 web</code>.</li>
+        <li>Build UC2, UC3, UC4, UC7 and UC8 on the same grid; their layers are already mapped.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</div>
+<nav class="bar" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <button id="next" aria-label="Next slide">›</button>
+  <select id="jump" aria-label="Jump to slide"></select>
+  <div class="prog"><i id="prog"></i></div>
+  <span class="ct" id="ct"></span>
+  <button id="fs" aria-label="Full screen">⛶</button>
+</nav>
+<script>
+{
+const S=[...document.querySelectorAll('.slide')];
+const jump=document.getElementById('jump');
+jump.innerHTML=S.map((s,i)=>`<option value="${i}">${i+1}. ${s.dataset.t}</option>`).join('');
+const ga=document.getElementById('gridart');
+const cls=['var(--c)','var(--h)','var(--m)','var(--l)'];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let cells='';
+for(let r=0;r<16;r++)for(let c=0;c<40;c++){
+  const dx=(c-20)/20,dy=(r-8)/8;const inside=dx*dx*0.9+dy*dy<1.05;
+  const v=rnd();const k=v<.05?0:v<.15?1:v<.4?2:3;
+  cells+=`<i style="background:${inside?cls[k]:'transparent'};transition-delay:${((r+c)*12)}ms"></i>`;
+}
+ga.innerHTML=cells;
+const reels=[...document.querySelectorAll('.reel')];
+for(const el of reels){
+  const fr=el.dataset.frames.split(';').map(x=>x.split('|'));
+  el.innerHTML=fr.map((f,i)=>`<img src="img/${f[0]}.jpg" alt="${f[1]}" loading="${i?'lazy':'eager'}">`).join('')+
+    `<span class="rec">Live dashboard</span><div class="cap"></div><div class="dots">${fr.map(()=>'<i></i>').join('')}</div>`;
+  el._fr=fr;el._i=-1;
+}
+function step(el){
+  const imgs=el.querySelectorAll('img'),dots=el.querySelectorAll('.dots i');
+  el._i=(el._i+1)%imgs.length;
+  imgs.forEach((m,j)=>m.classList.toggle('on',j===el._i));
+  dots.forEach((m,j)=>m.classList.toggle('on',j===el._i));
+  el.querySelector('.cap').textContent=el._fr[el._i][1];
+}
+let timers=[];
+function startReels(slide){
+  timers.forEach(clearInterval);timers=[];
+  for(const el of slide.querySelectorAll('.reel')){el._i=-1;step(el);timers.push(setInterval(()=>step(el),+(el.dataset.speed||2200)))}
+}
+function count(slide){
+  for(const b of slide.querySelectorAll('[data-n]')){
+    const n=+b.dataset.n,d=+(b.dataset.d||0),p=b.dataset.p||'',s=b.dataset.s||'';
+    const t0=performance.now(),dur=1100;
+    const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+      b.textContent=p+(n*e).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d})+s;
+      if(k<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  }
+}
+let cur=-1;
+function go(i){
+  i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;
+  S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('back',j<i)});
+  cur=i;jump.value=i;
+  document.getElementById('ct').textContent=`${i+1} / ${S.length}`;
+  document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';
+  S[i].scrollTop=0;startReels(S[i]);count(S[i]);
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+jump.onchange=()=>go(+jump.value);
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+  else if(e.key==='f')document.getElementById('fs').click();
+});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+const h=/^#s(\d+)$/.exec(location.hash);
+go(h?(+h[1]-1):0);
+}
+</script>
+</body>
+</html>

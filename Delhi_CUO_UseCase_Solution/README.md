@@ -61,6 +61,7 @@ Delhi_CUO_UseCase_Solution/
 ├── requirements.txt
 ├── docs/
 │   ├── UseCase_Layer_Attribute_Mapping.xlsx   <- DELIVERABLE 1 (6 sheets)
+│   ├── explainer/index.html    <- animated explainer deck (open in browser, arrow keys)
 │   └── input/                  <- your CUO_USECASE.docx and Delhi_PMGS_Status.xlsx
 ├── data/
 │   ├── open_source/            <- Delhi boundary, 290 MCD wards, railway stations (DataMeet)
