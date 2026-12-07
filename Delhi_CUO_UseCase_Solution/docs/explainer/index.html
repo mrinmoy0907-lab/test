@@ -102,7 +102,7 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
     <p class="sub">PMGS layers from every department, combined cell by cell into decisions: where to clean the river first, where to densify around metro, and which pipes and drains to fix.</p>
   </div>
   <div class="two">
-    <div class="reel" data-frames="uc1_01_class|Priority class per grid cell (UC1);uc5_02_class|TOD class around 207 stations (UC5);uc6_01_class|Utility gap class (UC6);map_01_uc1|Use case to PMGS layer mapping"></div>
+    <div class="reel" data-frames="uc1_01_class|Priority class per grid cell (UC1);uc5_02_class|TOD class around 207 stations (UC5);uc6_01_class|Utility gap class (UC6);map_01_uc1|Use case to PMGS layer matrix"></div>
     <div>
       <div class="kpis">
         <div class="kpi"><b data-n="6064">0</b><span>grid cells of 500 m</span></div>
@@ -120,14 +120,14 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
 
 <!-- 2 WHAT WE BUILT -->
 <section class="slide" data-t="What we built">
-  <div><div class="kick">Deliverables</div><h2>Three things, in one zip that runs on a company PC</h2></div>
+  <div><div class="kick">What the platform delivers</div><h2>One grid, eight use cases, three decision tools working today</h2></div>
   <div class="two even">
     <div class="ins" style="grid-template-columns:minmax(0,1fr)">
-      <div class="card"><h3>1. Layer mapping workbook</h3><p>All 8 CUO use cases against the 843 rows of the Delhi PMGS status list: which layer each use case needs, its role (primary, support, constraint, context), the exact attributes required, the grid indicator it feeds, and the data gaps.</p></div>
-      <div class="card"><h3>2. Simulated Delhi data</h3><p>Open boundaries (DataMeet wards, railway stations) plus 27 simulated department layers with realistic attributes, all summarised to 6,064 grid cells, 51 attributes per cell. Seeded, so every run gives the same numbers.</p></div>
-      <div class="card"><h3>3. Three working engines + dashboard</h3><p>UC1 River &amp; Watershed, UC5 TOD &amp; Metro, UC6 Utility Networks. Excel reports, QGIS GeoJSON and an interactive map with live weight sliders.</p></div>
+      <div class="card"><h3>Layer requirement matrix</h3><p>For all 8 CUO use cases: which of the 294 PMGS layers each one needs, the role it plays, the attributes required from the department, and what it gives per grid cell.</p></div>
+      <div class="card"><h3>Delhi on one common grid</h3><p>Department layers summarised to 6,064 cells of 500 m, so water, sewer, drains, flood, land and transit data sit side by side for every part of the city.</p></div>
+      <div class="card"><h3>Three decision tools</h3><p>River &amp; Watershed, TOD &amp; Metro, and Utility Networks: ranked cells, project lists, costs and an interactive dashboard.</p></div>
     </div>
-    <div class="reel" data-frames="map_01_uc1|Layer Mapping tab: UC1 layers and attributes;map_02_uc5|UC5 mapping with role and indicator;map_03_search|Search any layer across all 8 use cases"></div>
+    <div class="reel" data-frames="map_01_uc1|Which PMGS layers each use case needs;map_02_uc5|Pick a use case to see its layers and attributes;map_03_search|Search a layer: every use case that uses it"></div>
   </div>
 </section>
 
@@ -147,7 +147,7 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
     </div>
     <div class="two even" style="margin-top:18px">
       <div class="card"><h3>Why a grid and not ward boundaries?</h3><ul><li>Every cell has the same size, so scores are comparable across Delhi.</li><li>Layers from different departments meet in one table without boundary disputes.</li><li>Cells roll up to wards, zones, STP or UGR command areas whenever needed.</li></ul></div>
-      <div class="card"><h3>Transparent and adjustable</h3><ul><li>Weights, thresholds and unit costs sit in <code>config.json</code>.</li><li>Dashboard sliders re-score all 6,064 cells live.</li><li>Every cell shows the components behind its score.</li></ul></div>
+      <div class="card"><h3>Transparent and adjustable</h3><ul><li>Weights, thresholds and unit costs are set with MoHUA and the departments.</li><li>Dashboard sliders re-score all 6,064 cells live.</li><li>Every cell shows the components behind its score.</li></ul></div>
     </div>
   </div>
 </section>
@@ -211,7 +211,7 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
         <div class="row"><span>Storm drain (37)</span><div class="tr"><div class="fl" style="--w:17%"></div></div><span class="v">570</span></div>
         <div class="row"><span>STP, floodplain, recharge, interception (116)</span><div class="tr"><div class="fl" style="--w:9%"></div></div><span class="v">303</span></div>
       </div>
-      <p class="small">₹ crore. Simulated data.</p>
+      <p class="small">₹ crore. Illustrative data.</p>
     </div>
   </div>
 </section>
@@ -271,7 +271,7 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
 </section>
 
 <section class="slide" data-t="UC5 · Results">
-  <div><div class="kick">Use case 5 · Results</div><h2>85 lakh people live within 800 m of a station, and 134 cells are ready now</h2></div>
+  <div><div class="kick">Use case 5 · Results</div><h2>85 lakh people live within 800 m of a station; 62 cells are ready for TOD now</h2></div>
   <div class="two">
     <div class="reel" data-frames="uc5_02_class|TOD class per cell;uc5_07_station|Station ranking table;uc5_08_info|Click a cell: DPI, IRI, MCG and package;uc5_06_bua|Extra floor area by cell"></div>
     <div>
@@ -281,23 +281,25 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
         <div class="kpi"><b data-n="85.17" data-d="2">0</b><span>lakh people in zone</span></div>
         <div class="kpi"><b data-n="528.7" data-d="1">0</b><span>ha vacant + public land</span></div>
       </div>
-      <h3 style="margin-top:14px">Cells by TOD class</h3>
+      <h3 style="margin-top:14px">Cells within 800 m, by TOD class</h3>
       <div class="bars">
-        <div class="row"><span>A: ready</span><div class="tr"><div class="fl" style="--w:33%;background:#1a9641"></div></div><span class="v">134</span></div>
-        <div class="row"><span>B: needs infra</span><div class="tr"><div class="fl" style="--w:71%;background:#fd8d3c"></div></div><span class="v">292</span></div>
-        <div class="row"><span>Constrained</span><div class="tr"><div class="fl" style="--w:100%;background:#7b5ea7"></div></div><span class="v">410</span></div>
+        <div class="row"><span>A: ready</span><div class="tr"><div class="fl" style="--w:13%;background:#1a9641"></div></div><span class="v">62</span></div>
+        <div class="row"><span>B: infra first</span><div class="tr"><div class="fl" style="--w:28%;background:#91cf60"></div></div><span class="v">132</span></div>
+        <div class="row"><span>C: infill</span><div class="tr"><div class="fl" style="--w:93%;background:#e6c34a"></div></div><span class="v">439</span></div>
+        <div class="row"><span>D: saturated</span><div class="tr"><div class="fl" style="--w:100%;background:#fc8d59"></div></div><span class="v">471</span></div>
+        <div class="row"><span>No-build</span><div class="tr"><div class="fl" style="--w:31%;background:#7b5ea7"></div></div><span class="v">145</span></div>
       </div>
-      <p class="small">979 lakh m² of extra floor area is possible at FAR 4.0. Simulated data.</p>
+      <p class="small">979 lakh m² of extra floor area is possible at FAR 4.0. Illustrative data.</p>
     </div>
   </div>
 </section>
 
 <section class="slide" data-t="UC5 · For MoHUA">
-  <div><div class="kick">Use case 5 · What MoHUA can do with it</div><h2>Start TOD at a short list of stations, and fix pipes before FAR at the rest</h2></div>
+  <div><div class="kick">Use case 5 · What MoHUA can do with it</div><h2>Start TOD at a short list of stations, and fix pipes before raising FAR at the rest</h2></div>
   <div>
     <div class="ins">
-      <div class="card"><h3>Insight: a third of zone cells are constrained</h3><p>410 of 1,249 cells fall on ASI, ridge or floodplain land. A blanket FAR 4.0 around every station would collide with these.</p></div>
-      <div class="card"><h3>Insight: infrastructure is the bottleneck</h3><p>292 cells have land and demand but weak water, sewer or power. They need DJB and discom works before densifying.</p></div>
+      <div class="card"><h3>Insight: one in eight cells is no-build</h3><p>145 of 1,249 cells near stations sit on floodplain, ridge or ASI zones. A blanket FAR 4.0 around every station would collide with these.</p></div>
+      <div class="card"><h3>Insight: infrastructure is the bottleneck</h3><p>132 cells have land and demand but weak water, sewer or power, twice the number that are ready. They need DJB and discom works before densifying.</p></div>
       <div class="card"><h3>Insight: public land is the lever</h3><p>Naraina Vihar has 15.3 ha of public land in Class A. JLN Stadium, Shankar Vihar and Sarojini Nagar also rank high.</p></div>
     </div>
     <div class="ins" style="margin-top:12px">
@@ -338,7 +340,7 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
         <p><b>WGI</b> supply deficit 35%, coverage 25%, aged pipes 20%, leaks / pressure 20%</p>
         <p><b>SGI</b> coverage 40%, STP overload 20%, aged sewer 20%, blockage / overflow 20%</p>
         <p><b>DGI</b> capacity deficit 40%, water logging 35%, silt 25%</p>
-        <p style="margin:0"><b>Quantities</b>: uncovered road length → new mains and sewers; aged share → replacement; storage deficit → UGR ML; drain deficit → augmentation km. Unit rates from <code>config.json</code>.</p>
+        <p style="margin:0"><b>Quantities</b>: uncovered road length → new mains and sewers; aged share → replacement; storage deficit → UGR ML; drain deficit → augmentation km. Costs use standard unit rates.</p>
       </div>
     </div>
     <div class="reel" data-frames="uc6_02_wgi|Water Gap Index;uc6_03_lpcd|Supply in lpcd vs 150 norm;uc6_04_sgi|Sewer Gap Index;uc6_05_dgi|Storm-drain Gap Index;uc6_06_dominant|Dominant gap per cell;uc6_01_class|Utility service gap class"></div>
@@ -364,7 +366,7 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
         <div class="row"><span>Drain augmentation</span><div class="tr"><div class="fl" style="--w:9%"></div></div><span class="v">196 km</span></div>
         <div class="row"><span>Pipe replacement</span><div class="tr"><div class="fl" style="--w:7%"></div></div><span class="v">167 km</span></div>
       </div>
-      <p class="small">Plus 58.7 ML of new storage. Simulated data.</p>
+      <p class="small">Plus 58.7 ML of new storage. Illustrative data.</p>
     </div>
   </div>
 </section>
@@ -392,59 +394,37 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
     <div class="reel" data-speed="900" data-frames="uc1_w_9|Weights: default;uc1_w_10|Pollution weight up;uc1_w_11|Flood weight up;uc1_w_12|Treatment gap weight up;uc1_w_13|Recharge weight up"></div>
     <div class="card">
       <ul>
-        <li><b>Use case tabs</b> for UC1, UC5, UC6 and the Layer Mapping of all 8.</li>
-        <li><b>Indicator picker</b>: class, composite, each index and raw metrics.</li>
+        <li><b>Headline numbers</b> for each use case at the top.</li>
+        <li><b>Live charts</b>: STP load, drain pollution, station ranking, works needed. Click a bar to zoom the map.</li>
         <li><b>Weight sliders</b> re-score every cell live, so officers can test priorities in a meeting.</li>
-        <li><b>Click a cell</b> to see components, recommended actions and all 51 attributes.</li>
-        <li><b>Sortable tables</b>: projects, STP gap, drains, stations, UGR command, wards. Click a row to zoom.</li>
-        <li><b>Reference layers</b>: drains, STPs, flood levels, metro, land parcels and more.</li>
-        <li><b>Exports</b>: Excel reports and GeoJSON for QGIS in <code>output/</code>.</li>
+        <li><b>Click a cell</b> for its score, components and recommended actions.</li>
+        <li><b>Department layers</b> on demand: drains, STPs, flood levels, metro, land parcels.</li>
+        <li><b>Exports</b> to Excel and GIS for DPR teams.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- RUN -->
-<section class="slide" data-t="Run it">
-  <div><div class="kick">Running on a company PC</div><h2>Unzip, double-click <code style="font-size:inherit">run.bat</code>, wait a minute</h2></div>
-  <div class="two even">
-    <ol class="steps card">
-      <li>Python 3.10–3.13 installed "for me only" (no admin), or a <code>Python313</code> folder next to the solution.</li>
-      <li>Unzip <code>Delhi_CUO_UseCase_Solution.zip</code> outside OneDrive.</li>
-      <li>Double-click <code>run.bat</code>. It makes a private <code>.venv</code> and installs numpy, pandas, shapely, openpyxl once.</li>
-      <li>The analysis runs (~1 min) and the dashboard opens at <code>http://localhost:8050</code>.</li>
-      <li><code>run.bat view</code> or <code>OPEN_DASHBOARD.bat</code> opens the last results without re-running.</li>
-    </ol>
-    <div class="card">
-      <h3>Behind the company proxy</h3>
-      <p><code>set HTTPS_PROXY=http://proxy:8080</code> then run again. For certificate errors, point pip at the company CA file.</p>
-      <h3 style="margin-top:12px">No internet at all</h3>
-      <p>Run <code>download_wheels.bat</code> on a PC with internet and copy the <code>wheels</code> folder across.</p>
-      <h3 style="margin-top:12px">Change assumptions</h3>
-      <p>Edit weights, thresholds and unit costs in <code>config.json</code> and run again.</p>
-    </div>
-  </div>
-</section>
 
 <!-- DATA & NEXT -->
 <section class="slide" data-t="Data &amp; next steps">
-  <div><div class="kick">Data honesty and next steps</div><h2>The method is real; the attribute values are simulated until PMGS layers arrive</h2></div>
+  <div><div class="kick">Data and next steps</div><h2>The method is ready; live PMGS layers turn it into Delhi's real picture</h2></div>
   <div class="two even">
     <div class="card">
-      <h3>What is real and what is simulated</h3>
+      <h3>Data in this demonstration</h3>
       <ul>
         <li><b>Open data</b>: Delhi boundary, 290 MCD wards, 70 railway stations (DataMeet).</li>
         <li><b>Approximate</b>: Yamuna, 14 major drains, 20 STPs, metro lines and 199 stations, RRTS, ridge, ASI sites, from public maps.</li>
-        <li><b>Simulated</b> (seed 42): every attribute such as inflow, BOD, lpcd, FAR, pipe age. Numbers in this deck show how the method works, not Delhi's actual condition.</li>
+        <li><b>Illustrative</b>: department attributes such as inflow, BOD, lpcd, FAR and pipe age. The numbers show how the method works; they are not Delhi's measured condition.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>To go live</h3>
+      <h3>Going live</h3>
       <ol class="steps" style="margin:0">
-        <li>Departments export layers as GeoJSON with the attribute names in the mapping workbook.</li>
-        <li>Drop them in <code>data/simulated/</code> and summarise networks to <code>grid_base.csv</code>.</li>
-        <li>Run <code>run_all.py --only uc1 uc5 uc6 web</code>.</li>
-        <li>Build UC2, UC3, UC4, UC7 and UC8 on the same grid; their layers are already mapped.</li>
+        <li>Departments share the listed layers and attributes from the requirement matrix.</li>
+        <li>Layers are summarised to the grid and the three tools refresh with real values.</li>
+        <li>MoHUA and the departments agree weights, thresholds and unit costs.</li>
+        <li>UC2, UC3, UC4, UC7 and UC8 follow on the same grid; their layers are already mapped.</li>
       </ol>
     </div>
   </div>

@@ -82,22 +82,23 @@ Delhi_CUO_UseCase_Solution/
 
 | Sheet | Content |
 |---|---|
-| 1_Overview | 8 use cases, decision question, key outputs, which ones are implemented |
-| 2_UC_Layer_Attributes | For every use case: Theme, Department, Tab, Layer, Geometry, **Role** (Primary / Support / Constraint / Context), **attributes required (name : type : description)**, grid-level indicator derived, matching PMGS layers |
-| 3_Attribute_Dictionary | One row per attribute |
-| 4_PMGS_Layer_x_UC_Matrix | All 843 PMGS rows × UC1..UC8, with the role colour-coded |
-| 5_Outputs_Indicators | Output indicators and the computation logic for each use case |
-| 6_Data_Gaps | Data needed but not in the PMGS list, with suggested open sources |
+| Summary | One row per use case: status, number of PMGS layers needed, split by role |
+| Layer x Use Case | 294 individual PMGS layers (grouped by department) × UC1..UC8, marked P / S / C / X |
+| UC1 … UC8 | One sheet per use case: role, department, PMGS layer, attributes needed, what it gives per grid cell; then results and data gaps |
+| Attribute details | Data type and meaning of every attribute (for data requests) |
+
+Roles: **P** Primary (needed to compute the result), **S** Support (refines it), **C** Constraint (no-build / protected), **X** Context (reporting boundaries).
 
 ## Dashboard
 
-* Choose a use case from the top tabs, then pick the **indicator** to show on the map (class, composite, components, raw metrics).
-* **Composite weights** sliders re-score every grid live (WPS for UC1, USGI for UC6).
-* **Click a grid** to see its index components, recommended interventions and all attributes.
-* Bottom tables (Projects, STP Gap, Drain Pollution, Station Ranking, UGR Command, Ward Summary, ...) are sortable. Click a row to zoom to it.
-* Reference layers (drains, STPs, flood levels, metro, land parcels, ...) can be toggled on and off.
-* The **Layer Mapping (8 UCs)** tab has a searchable view of the mapping workbook.
+* Top tabs: River & Watershed, TOD & Metro, Utility Networks, Layer Mapping.
+* Headline numbers across the top; live charts on the right (class split, STP load, drain pollution, station ranking, works needed). Click a bar to zoom the map.
+* **Map shows** list on the left picks the indicator. **Weights** sliders re-score every cell live.
+* **Click a cell** for its score gauge, components and recommended actions.
+* **Layers** button (on the map) toggles department reference layers. **Tables** button opens the sortable detail tables.
+* **Layer Mapping** shows the use case × PMGS layer matrix. Click a use case card or a layer row for its attributes.
 * Basemap tiles need internet. Without it, choose *No basemap (offline)*. Everything else works offline.
+* `docs/explainer/index.html` is a client presentation of the three use cases (arrow keys to move, `f` for full screen).
 
 ## Replacing simulated data with real PMGS layers
 

@@ -1,98 +1,61 @@
 """
-Builds docs/UseCase_Layer_Attribute_Mapping.xlsx from mapping_spec.py
-and the Delhi PMGS layer list (docs/input/Delhi_PMGS_Status.xlsx).
+Builds docs/UseCase_Layer_Attribute_Mapping.xlsx from mapping_spec.py.
+
+Kept deliberately simple:
+  Summary            one row per use case
+  Layer x Use Case   one row per PMGS layer, one column per use case (role letter)
+  UC1 ... UC8        one sheet per use case: layer -> attributes needed -> what it gives
+  Attribute details  data type and meaning of every attribute (reference)
 """
 import os
-import re
 import sys
 
-from openpyxl import Workbook, load_workbook
+from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 sys.path.insert(0, os.path.dirname(__file__))
-from mapping_spec import USE_CASES, GRID_NOTE  # noqa: E402
+from mapping_spec import USE_CASES, ROLE_RANK, pmgs_index  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PMGS = os.path.join(ROOT, "docs", "input", "Delhi_PMGS_Status.xlsx")
 OUT = os.path.join(ROOT, "docs", "UseCase_Layer_Attribute_Mapping.xlsx")
 
-HDR_FILL = PatternFill("solid", fgColor="1F4E78")
-HDR_FONT = Font(color="FFFFFF", bold=True)
-ROLE_FILL = {"Primary": "C6EFCE", "Support": "DDEBF7", "Constraint": "F8CBAD", "Context": "EDEDED"}
-THIN = Side(style="thin", color="BFBFBF")
-BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
+NAVY = "0F3B5F"
+ROLE = {  # letter, fill, font colour
+    "Primary": ("P", "0F3B5F", "FFFFFF"), "Support": ("S", "9FC5E8", "0F3B5F"),
+    "Constraint": ("C", "E8475F", "FFFFFF"), "Context": ("X", "D9DEE3", "333333")}
+HDR_FILL, HDR_FONT = PatternFill("solid", fgColor=NAVY), Font(color="FFFFFF", bold=True)
+BAND = PatternFill("solid", fgColor="EEF2F6")
+LINE = Border(bottom=Side(style="thin", color="DDE3EA"))
 WRAP = Alignment(wrap_text=True, vertical="top")
+MID = Alignment(horizontal="center", vertical="center")
 
 
-def norm(s):
-    return re.sub(r"[^a-z0-9]", "", str(s).lower())
+def header(ws, row, values, height=22):
+    for c, v in enumerate(values, 1):
+        cell = ws.cell(row=row, column=c, value=v)
+        cell.fill, cell.font, cell.alignment = HDR_FILL, HDR_FONT, Alignment(vertical="center", wrap_text=True)
+    ws.row_dimensions[row].height = height
 
 
-def read_pmgs():
-    """Flatten the PMGS hierarchical sheet into (dept, tab, layer, sublayer)."""
-    rows = []
-    if not os.path.exists(PMGS):
-        return rows
-    ws = load_workbook(PMGS, read_only=True).worksheets[0]
-    dep = tab = layer = None
-    for i, r in enumerate(ws.iter_rows(values_only=True)):
-        if i < 2:
-            continue
-        r = list(r) + [None] * 6
-        if r[1]:
-            dep = str(r[1]).strip()
-        if r[2]:
-            tab = str(r[2]).strip()
-        if r[3] and str(r[3]).strip() != "None":
-            layer = str(r[3]).strip()
-        sub = str(r[4]).strip() if r[4] else ""
-        if r[3] or r[4]:
-            rows.append((dep, tab, layer, sub))
-    return rows
+def title(ws, text, sub=None):
+    ws["A1"] = text
+    ws["A1"].font = Font(bold=True, size=15, color=NAVY)
+    if sub:
+        ws["A2"] = sub
+        ws["A2"].font = Font(italic=True, color="62717F")
 
 
-def layer_tokens(entry):
-    layer_str = entry[3]
-    return [norm(t) for t in re.split(r"\s*/\s*|\s*\.\.\.\s*", layer_str) if t.strip()]
+def legend(ws, row, col=1):
+    ws.cell(row=row, column=col, value="Role:").font = Font(bold=True)
+    for j, (name, (letter, fill, fc)) in enumerate(ROLE.items()):
+        c = ws.cell(row=row, column=col + 1 + j, value=f"{letter} = {name}")
+        c.fill, c.font, c.alignment = PatternFill("solid", fgColor=fill), Font(color=fc, bold=True), MID
 
 
-def match(pm, entry):
-    """Does PMGS row `pm` belong to mapping entry?"""
-    dep, tab, layer, sub = pm
-    e_theme, e_dep, e_tab, e_layer = entry[:4]
-    nl = norm(layer)
-    tabs = [norm(t) for t in e_tab.split("/")]
-    dep_ok = norm(dep) == norm(e_dep) or norm(tab) in tabs or norm(e_dep) in norm(dep)
-    if not dep_ok:
-        return False
-    toks = layer_tokens(entry)
-    if "allagencystormdrains" in toks or "ifcpwdddamcdndmcdsiidccantstormdrains" in "".join(toks):
-        return norm(dep) == "stormdrains"
-    if norm(e_dep) == "stormdrains" and norm(dep) == "stormdrains":
-        return True
-    if any(t.startswith("plot") and "locality" in t for t in toks):
-        return nl.startswith("plot")
-    if "floodboundarylevel205" in "".join(toks) and nl.startswith("floodboundarylevel"):
-        return True
-    if "industrialarea" in "".join(toks) and "industrialarea" in nl:
-        return True
-    if norm(dep) == "droneimages" and norm(e_dep) == "droneimages":
-        return True
-    if sub and norm(tab) in tabs and any(t == nl for t in toks):
-        return True
-    for t in toks:
-        if not t:
-            continue
-        if t == nl or (len(t) > 5 and t in nl) or (len(nl) > 9 and nl in t):
-            return True
-    return False
-
-
-def style_header(ws, ncol, row=1):
-    for c in range(1, ncol + 1):
-        cell = ws.cell(row=row, column=c)
-        cell.fill, cell.font, cell.alignment, cell.border = HDR_FILL, HDR_FONT, Alignment(wrap_text=True, vertical="center"), BORDER
+def role_cell(cell, role):
+    letter, fill, fc = ROLE[role]
+    cell.value, cell.fill, cell.font, cell.alignment = letter, PatternFill("solid", fgColor=fill), Font(color=fc, bold=True), MID
 
 
 def widths(ws, ws_widths):
@@ -100,137 +63,124 @@ def widths(ws, ws_widths):
         ws.column_dimensions[get_column_letter(i)].width = w
 
 
+def short(name):
+    return name.replace("Utility Networks: Water Supply, Stormwater and Sewerage", "Utility Networks (Water, Sewer, Storm)")
+
+
 def main():
-    pm_rows = read_pmgs()
+    ucs = list(USE_CASES)
+    ix = pmgs_index()
     wb = Workbook()
 
-    # ---------------- Sheet 1 : Overview ----------------
+    # ---------------- Summary ----------------
     ws = wb.active
-    ws.title = "1_Overview"
-    ws["A1"] = "Delhi CUO - Use Case x Layer x Attribute Mapping (National Spatial Grid approach)"
-    ws["A1"].font = Font(bold=True, size=14, color="1F4E78")
-    ws["A2"] = GRID_NOTE
-    ws["A3"] = ("Role legend:  Primary = core input  |  Support = refines indicator  |  "
-                "Constraint = excludes/penalises grid  |  Context = admin / validation")
-    hdr = ["UC", "Use Case", "Decision Question", "Key Outputs / Outcomes", "No. of layer groups mapped",
-           "Implemented in this package?"]
+    ws.title = "Summary"
+    title(ws, "Delhi CUO: which PMGS layers each use case needs",
+          "Every layer is summarised to the 500 m National Spatial Grid. Details per use case are on sheets UC1 to UC8.")
+    header(ws, 4, ["UC", "Use case", "Status", "PMGS layers needed", "Primary", "Support", "Constraint", "Context"])
+    for uc, d in USE_CASES.items():
+        n = {r: 0 for r in ROLE}
+        layers = [(k, e["uc"][uc]["role"]) for k, e in ix.items() if uc in e["uc"]]
+        for _, r in layers:
+            n[r] += 1
+        ws.append([uc, short(d["name"]), "Built (dashboard)" if d["implemented"] else "Mapped", len(layers),
+                   n["Primary"], n["Support"], n["Constraint"], n["Context"]])
+        r = ws.max_row
+        for c in range(1, 9):
+            ws.cell(row=r, column=c).border = LINE
+            ws.cell(row=r, column=c).alignment = Alignment(vertical="center", horizontal="center" if c > 2 else "left")
+        if d["implemented"]:
+            ws.cell(row=r, column=3).font = Font(bold=True, color="1A9850")
+        for j, role in enumerate(ROLE, 5):
+            ws.cell(row=r, column=j).font = Font(color=ROLE[role][1] if role != "Context" else "62717F", bold=True)
+        ws.row_dimensions[r].height = 20
     ws.append([])
-    ws.append(hdr)
-    style_header(ws, len(hdr), row=5)
-    for uc, d in USE_CASES.items():
-        outs = "\n".join(f"- {o[0]}" for o in d["outputs"])
-        ws.append([uc, d["name"], d["question"], outs, len(d["layers"]),
-                   "YES - working model with simulated data" if d["implemented"] else "Mapping only"])
-    for row in ws.iter_rows(min_row=6, max_row=ws.max_row):
-        for c in row:
-            c.alignment, c.border = WRAP, BORDER
-            if row[5].value and row[5].value.startswith("YES"):
-                c.fill = PatternFill("solid", fgColor="E2EFDA")
-    widths(ws, [6, 32, 60, 60, 14, 24])
-    ws.freeze_panes = "A6"
+    ws.append(["", "How to read", "Primary: the result cannot be computed without it.  Support: refines the result.  "
+               "Constraint: marks no-build or protected areas.  Context: boundaries used for reporting."])
+    ws.cell(row=ws.max_row, column=2).font = Font(bold=True)
+    ws.merge_cells(start_row=ws.max_row, start_column=3, end_row=ws.max_row, end_column=8)
+    ws.cell(row=ws.max_row, column=3).alignment = WRAP
+    ws.row_dimensions[ws.max_row].height = 32
+    widths(ws, [6, 44, 18, 12, 10, 10, 11, 10])
+    ws.freeze_panes = "A5"
 
-    # ---------------- Sheet 2 : Long mapping ----------------
-    ws = wb.create_sheet("2_UC_Layer_Attributes")
-    hdr = ["UC", "Use Case", "Analysis Theme", "Department", "Tab", "Layer (as in PMGS list)", "Geometry",
-           "Role", "Attributes required (name : type : description)", "Grid-level indicator derived",
-           "Matching PMGS layers found", "Data source in this package"]
-    ws.append(hdr)
-    style_header(ws, len(hdr))
-    for uc, d in USE_CASES.items():
-        for e in d["layers"]:
-            theme, dep, tab, layer, geom, role, attrs, ind = e
-            attr_txt = "\n".join(" : ".join(a.split("|")) for a in attrs)
-            hits = sorted({p[2] if not p[3] else f"{p[2]} > {p[3]}" for p in pm_rows if match(p, e)})
-            src = ("Simulated (attributes) on open-source geometry" if d["implemented"] else "-")
-            if "Open source" in dep:
-                src = "Open data (DataMeet railways)"
-            ws.append([uc, d["name"], theme, dep, tab, layer, geom, role, attr_txt, ind,
-                       "; ".join(hits[:12]) + (" ..." if len(hits) > 12 else "") if hits else "(group / derived)", src])
+    # ---------------- Layer x Use Case ----------------
+    ws = wb.create_sheet("Layer x Use Case")
+    title(ws, "PMGS layer x use case", f"{len(ix)} PMGS layers used by at least one use case, grouped by department.")
+    legend(ws, 3, 3)
+    header(ws, 5, ["Department", "PMGS layer", "Geometry"] + [f"{u}\n{short(USE_CASES[u]['name'])[:18]}" for u in ucs] + ["Used in"], 44)
+    deps = {}
+    for (dep, lay), e in ix.items():
+        deps.setdefault(dep, []).append((lay, e))
+    for dep in sorted(deps, key=lambda d: -sum(len(e["uc"]) for _, e in deps[d]) / len(deps[d]) ** 0.5):
+        ws.append([dep])
+        r = ws.max_row
+        for c in range(1, len(ucs) + 5):
+            ws.cell(row=r, column=c).fill = BAND
+        ws.cell(row=r, column=1).font = Font(bold=True, color=NAVY)
+        for lay, e in sorted(deps[dep], key=lambda x: (-len(x[1]["uc"]), x[0])):
+            ws.append(["", lay, e["geometry"]] + [""] * len(ucs) + [len(e["uc"])])
             r = ws.max_row
-            for c in range(1, len(hdr) + 1):
-                cell = ws.cell(row=r, column=c)
-                cell.alignment, cell.border = WRAP, BORDER
-            ws.cell(row=r, column=8).fill = PatternFill("solid", fgColor=ROLE_FILL.get(role, "FFFFFF"))
-    widths(ws, [6, 22, 16, 20, 20, 34, 12, 11, 55, 36, 40, 22])
-    ws.freeze_panes = "C2"
-    ws.auto_filter.ref = ws.dimensions
+            for j, u in enumerate(ucs):
+                if u in e["uc"]:
+                    role_cell(ws.cell(row=r, column=4 + j), e["uc"][u]["role"])
+            for c in range(1, len(ucs) + 5):
+                ws.cell(row=r, column=c).border = LINE
+            ws.cell(row=r, column=len(ucs) + 4).alignment = MID
+    widths(ws, [26, 40, 13] + [11] * len(ucs) + [8])
+    ws.freeze_panes = "D6"
 
-    # ---------------- Sheet 3 : Attribute dictionary ----------------
-    ws = wb.create_sheet("3_Attribute_Dictionary")
-    hdr = ["UC", "Department", "Layer", "Attribute", "Data type", "Description", "Role of layer"]
-    ws.append(hdr)
-    style_header(ws, len(hdr))
+    # ---------------- One sheet per use case ----------------
+    for uc, d in USE_CASES.items():
+        ws = wb.create_sheet(uc)
+        title(ws, f"{uc}  {short(d['name'])}" + ("   (built)" if d["implemented"] else ""), d["question"])
+        ws.merge_cells("A2:E2")
+        ws["A2"].alignment = WRAP
+        ws.row_dimensions[2].height = 32
+        legend(ws, 3)
+        header(ws, 5, ["Role", "Department", "PMGS layer", "Attributes needed", "Gives (per grid cell)"])
+        for e in sorted(d["layers"], key=lambda e: ROLE_RANK[e[5]]):
+            theme, dep, tab, layer, geom, role, attrs, ind = e
+            ws.append(["", dep, layer.replace(" / ", "\n"), ", ".join(a.split("|")[0] for a in attrs), ind])
+            r = ws.max_row
+            role_cell(ws.cell(row=r, column=1), role)
+            for c in range(2, 6):
+                ws.cell(row=r, column=c).alignment, ws.cell(row=r, column=c).border = WRAP, LINE
+            ws.cell(row=r, column=1).border = LINE
+        ws.append([])
+        ws.append(["", "Results", ""])
+        ws.cell(row=ws.max_row, column=2).font = Font(bold=True, color=NAVY)
+        for name, logic in d["outputs"]:
+            ws.append(["", name, "", logic])
+            ws.cell(row=ws.max_row, column=4).alignment = WRAP
+            ws.cell(row=ws.max_row, column=2).alignment = WRAP
+        if d["gaps"]:
+            ws.append([])
+            ws.append(["", "Needed but not in PMGS list", ""])
+            ws.cell(row=ws.max_row, column=2).font = Font(bold=True, color="E8475F")
+            for g in d["gaps"]:
+                ws.append(["", g])
+        widths(ws, [7, 24, 34, 62, 40])
+        ws.freeze_panes = "A6"
+
+    # ---------------- Attribute details (reference) ----------------
+    ws = wb.create_sheet("Attribute details")
+    title(ws, "Attribute details", "Data type and meaning of each attribute, for data requests to departments.")
+    header(ws, 4, ["UC", "Department", "PMGS layer", "Attribute", "Type", "Meaning"])
     for uc, d in USE_CASES.items():
         for e in d["layers"]:
             for a in e[6]:
                 n, t, desc = (a.split("|") + ["", ""])[:3]
-                ws.append([uc, e[1], e[3], n, t, desc, e[5]])
-    for row in ws.iter_rows(min_row=2):
-        for c in row:
-            c.alignment, c.border = WRAP, BORDER
-    widths(ws, [6, 26, 40, 24, 10, 50, 11])
-    ws.freeze_panes = "A2"
-    ws.auto_filter.ref = ws.dimensions
-
-    # ---------------- Sheet 4 : PMGS layer x UC matrix ----------------
-    ws = wb.create_sheet("4_PMGS_Layer_x_UC_Matrix")
-    ucs = list(USE_CASES)
-    hdr = ["#", "Department", "Tab", "Layer", "Sub Layer"] + [f"{u}\n{USE_CASES[u]['name'][:22]}" for u in ucs] + ["Used in # UCs"]
-    ws.append(hdr)
-    style_header(ws, len(hdr))
-    ws.row_dimensions[1].height = 45
-    for i, p in enumerate(pm_rows, 1):
-        vals = []
-        for u in ucs:
-            roles = [e[5] for e in USE_CASES[u]["layers"] if match(p, e)]
-            role = ""
-            for pr in ("Primary", "Constraint", "Support", "Context"):
-                if pr in roles:
-                    role = pr
-                    break
-            vals.append(role)
-        ws.append([i, p[0], p[1], p[2], p[3]] + vals + [sum(1 for v in vals if v)])
-        r = ws.max_row
-        for j, v in enumerate(vals):
-            cell = ws.cell(row=r, column=6 + j)
-            if v:
-                cell.fill = PatternFill("solid", fgColor=ROLE_FILL[v])
-            cell.alignment = Alignment(horizontal="center")
-    widths(ws, [5, 24, 24, 40, 30] + [13] * len(ucs) + [9])
-    ws.freeze_panes = "F2"
-    ws.auto_filter.ref = ws.dimensions
-
-    # ---------------- Sheet 5 : Outputs ----------------
-    ws = wb.create_sheet("5_Outputs_Indicators")
-    hdr = ["UC", "Use Case", "Output / Indicator", "Computation logic (grid level)"]
-    ws.append(hdr)
-    style_header(ws, len(hdr))
-    for uc, d in USE_CASES.items():
-        for o in d["outputs"]:
-            ws.append([uc, d["name"], o[0], o[1]])
-    for row in ws.iter_rows(min_row=2):
-        for c in row:
-            c.alignment, c.border = WRAP, BORDER
-    widths(ws, [6, 30, 36, 90])
-
-    # ---------------- Sheet 6 : Data gaps ----------------
-    ws = wb.create_sheet("6_Data_Gaps")
-    hdr = ["UC", "Use Case", "Layer / data NOT in PMGS list but needed", "Suggested open source / owner"]
-    ws.append(hdr)
-    style_header(ws, len(hdr))
-    for uc, d in USE_CASES.items():
-        for g in d["gaps"]:
-            parts = g.split(" - ", 1)
-            ws.append([uc, d["name"], parts[0], parts[1] if len(parts) > 1 else "Concerned department"])
-    for row in ws.iter_rows(min_row=2):
-        for c in row:
-            c.alignment, c.border = WRAP, BORDER
-    widths(ws, [6, 30, 60, 50])
+                ws.append([uc, e[1], e[3], n, t, desc])
+                for c in range(1, 7):
+                    ws.cell(row=ws.max_row, column=c).border = LINE
+    widths(ws, [6, 24, 36, 26, 9, 60])
+    ws.freeze_panes = "A5"
+    ws.auto_filter.ref = f"A4:F{ws.max_row}"
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     wb.save(OUT)
-    used = sum(1 for p in pm_rows if any(match(p, e) for d in USE_CASES.values() for e in d["layers"]))
-    print(f"[OK] Mapping Excel -> {OUT}  (PMGS rows: {len(pm_rows)}, mapped to >=1 UC: {used})")
+    print(f"[OK] Mapping Excel -> {OUT}  ({len(ix)} PMGS layers x {len(ucs)} use cases)")
 
 
 if __name__ == "__main__":

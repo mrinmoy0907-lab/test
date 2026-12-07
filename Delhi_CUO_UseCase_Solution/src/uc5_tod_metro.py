@@ -218,9 +218,9 @@ def run():
         ["Population within 800 m", int(z["population_2026"].sum())],
         ["Vacant + public land in 800 m zones (ha)", round(z["vacant_land_ha"].sum() + z["public_land_ha"].sum(), 1)],
         ["Additional built-up potential (lakh sqm)", round(z["additional_bua_lakh_sqm"].sum(), 1)],
-        ["Class A grids (ready)", int((g["TOD_class"].str.startswith("A")).sum())],
-        ["Class B grids (infra first)", int((g["TOD_class"].str.startswith("B")).sum())],
-        ["Constrained grids", int((g["TOD_class"].str.startswith("Constrained")).sum())],
+        ["Class A grids in 800 m (ready)", int((z["TOD_class"].str.startswith("A")).sum())],
+        ["Class B grids in 800 m (infra first)", int((z["TOD_class"].str.startswith("B")).sum())],
+        ["Constrained grids in 800 m", int((z["TOD_class"].str.startswith("Constrained")).sum())],
     ], columns=["KPI", "Value"])
     cls_t = z.groupby("TOD_class").agg(grids=("grid_id", "count"), population=("population_2026", "sum"),
                                        developable_land_ha=("developable_land_ha", "sum"), avg_DPI=("DPI", "mean"),

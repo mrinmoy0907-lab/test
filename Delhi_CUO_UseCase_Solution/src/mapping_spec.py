@@ -415,3 +415,30 @@ USE_CASES = {
  "gaps": ["MCD 311 app complaints (garbage)", "Ward-wise waste generation TPD (MCD SWM)"],
 },
 }
+
+
+# --------------------------------------------------------------------------
+# One row per individual PMGS layer (layer groups like "A / B / C" are split)
+# --------------------------------------------------------------------------
+ROLE_RANK = {"Primary": 0, "Constraint": 1, "Support": 2, "Context": 3}
+
+
+def pmgs_index():
+    """{(department, layer): {"geometry", "theme", "uc": {UC: {"role","attributes","indicator"}}}} in spec order."""
+    import re
+    out, keymap = {}, {}
+    for uc, d in USE_CASES.items():
+        for theme, dep, tab, layer, geom, role, attrs, ind in d["layers"]:
+            for tok in [t.strip() for t in re.split(r"\s*/\s*|\s*\.\.\.\s*", layer) if t.strip()]:
+                nk = (re.sub(r"[^a-z0-9]", "", dep.lower()), re.sub(r"[^a-z0-9]", "", tok.lower()))
+                key = keymap.setdefault(nk, (dep, tok))
+                e = out.setdefault(key, {"geometry": geom, "theme": theme, "uc": {}})
+                names = [a.split("|")[0] for a in attrs]
+                if uc in e["uc"]:
+                    cur = e["uc"][uc]
+                    if ROLE_RANK[role] < ROLE_RANK[cur["role"]]:
+                        cur["role"] = role
+                    cur["attributes"] += [n for n in names if n not in cur["attributes"]]
+                else:
+                    e["uc"][uc] = {"role": role, "attributes": names, "indicator": ind}
+    return out

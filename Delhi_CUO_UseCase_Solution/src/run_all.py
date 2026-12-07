@@ -47,7 +47,10 @@ def build_web_layers():
                           "attributes": [a.split("|")[0] + " (" + a.split("|")[1] + ")" for a in e[6]], "indicator": e[7]} for e in d["layers"]]}
          for uc, d in USE_CASES.items()}
     C.write_js("mapping.js", "UC_MAPPING", m)
-    print("   -> web/data/layers.js, base.js, mapping.js")
+    from mapping_spec import pmgs_index
+    C.write_js("pmgs.js", "PMGS_INDEX", [{"dep": d, "layer": l, "geom": e["geometry"], "by": e["uc"]}
+                                         for (d, l), e in pmgs_index().items()])
+    print("   -> web/data/layers.js, base.js, mapping.js, pmgs.js")
 
 
 def main():

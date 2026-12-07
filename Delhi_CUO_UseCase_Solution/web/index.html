@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Delhi CUO - National Spatial Grid Use Cases</title>
+<title>Delhi Urban Observatory</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="lib/leaflet.css">
 <link rel="stylesheet" href="style.css">
@@ -11,76 +11,72 @@
 <header>
   <div class="brand">
     <div class="logo">NSG</div>
-    <div>
-      <h1>Delhi CUO &middot; National Spatial Grid Decision Support</h1>
-      <p>500 m grid analytics on PMGS layers &middot; <b>simulated attributes</b> on open-source geometry</p>
-    </div>
+    <div><h1>Delhi Urban Observatory</h1><p>National Spatial Grid · 500 m</p></div>
   </div>
   <nav id="tabs">
-    <button data-uc="UC1" class="active">UC1 River &amp; Watershed</button>
-    <button data-uc="UC5">UC5 TOD &amp; Metro</button>
-    <button data-uc="UC6">UC6 Utility Networks</button>
-    <button data-view="mapping">Layer Mapping (8 UCs)</button>
+    <button data-uc="UC1" class="active">River &amp; Watershed</button>
+    <button data-uc="UC5">TOD &amp; Metro</button>
+    <button data-uc="UC6">Utility Networks</button>
+    <button data-view="mapping">Layer Mapping</button>
   </nav>
+  <span class="sim">Simulated data</span>
 </header>
+
+<div id="kpis"></div>
 
 <main id="app">
   <aside id="side">
-    <section class="card">
-      <div class="q-label">Decision question</div>
-      <div id="question" class="question"></div>
-    </section>
-    <section class="card" id="kpis"></section>
-    <section class="card">
-      <label class="lbl">Indicator on map</label>
-      <select id="indicator"></select>
+    <div class="panel">
+      <div class="ph">Map shows</div>
+      <div id="indicators"></div>
+    </div>
+    <div class="panel">
+      <div class="ph" id="legendTitle">Legend</div>
       <div id="legend"></div>
-      <div class="row">
-        <label class="lbl small">Opacity</label>
-        <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.75">
-      </div>
-      <label class="chk"><input type="checkbox" id="hideLow"> Hide Low / Outside grids</label>
+      <div class="row"><span class="mut">Opacity</span><input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.8"></div>
+      <label class="chk"><input type="checkbox" id="hideLow"> Hide low cells</label>
       <label class="chk"><input type="checkbox" id="showWards"> Ward boundaries</label>
-    </section>
-    <section class="card" id="weightsCard" hidden>
-      <div class="lbl">Composite weights <span class="hint">(live re-scoring)</span></div>
+    </div>
+    <div class="panel" id="weightsCard" hidden>
+      <div class="ph">Weights <button id="resetW" class="lnk">Reset</button></div>
       <div id="weights"></div>
-      <button id="resetW" class="btn-sm">Reset</button>
-    </section>
-    <section class="card">
-      <div class="lbl">Reference layers</div>
-      <div id="refLayers"></div>
-    </section>
+    </div>
   </aside>
 
   <section id="mapWrap">
     <div id="map"></div>
-    <div id="bottom">
+    <button id="layersBtn" class="mapbtn">Layers</button>
+    <div id="refPanel" hidden><div id="refLayers"></div></div>
+    <button id="tblBtn" class="mapbtn">Tables</button>
+    <div id="bottom" hidden>
       <div id="tblTabs"></div>
       <div id="tblWrap"><table id="tbl"></table></div>
     </div>
   </section>
 
-  <aside id="info">
-    <div class="info-empty">Click a grid cell on the map to see its attributes, index components and recommended interventions.</div>
-  </aside>
+  <aside id="info"></aside>
 </main>
 
 <section id="mappingView" hidden>
-  <div class="mv-head">
-    <select id="mvUc"></select>
-    <input id="mvSearch" placeholder="Search layer / attribute / department ...">
-    <span class="hint">Full workbook: docs/UseCase_Layer_Attribute_Mapping.xlsx</span>
+  <div id="ucCards"></div>
+  <div class="mv-body">
+    <div class="mv-left">
+      <div class="mv-tools">
+        <input id="mvSearch" placeholder="Search layer or department">
+        <div class="roles"><span><i class="dot Primary"></i>Primary</span><span><i class="dot Support"></i>Support</span><span><i class="dot Constraint"></i>Constraint</span><span><i class="dot Context"></i>Context</span></div>
+      </div>
+      <div class="mv-table"><table id="mvMatrix"></table></div>
+    </div>
+    <aside id="mvDetail"></aside>
   </div>
-  <div id="mvInfo"></div>
-  <div class="mv-table"><table id="mvTable"></table></div>
 </section>
 
-<footer>Geometry: DataMeet (Delhi boundary, MCD wards, railway stations) &middot; approximate public alignments (Yamuna, drains, metro) &middot; Basemap &copy; OpenStreetMap contributors &middot; <b>All attribute values are simulated for demonstration.</b></footer>
+<footer>DataMeet boundaries · © OpenStreetMap, CARTO · attribute values simulated</footer>
 
 <script src="lib/leaflet.js"></script>
 <script src="data/base.js"></script>
 <script src="data/mapping.js"></script>
+<script src="data/pmgs.js"></script>
 <script src="data/layers.js"></script>
 <script src="data/uc1.js"></script>
 <script src="data/uc5.js"></script>
