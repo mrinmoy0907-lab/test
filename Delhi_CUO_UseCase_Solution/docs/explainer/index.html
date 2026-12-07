@@ -59,7 +59,7 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 .bars.wide .row{grid-template-columns:11em minmax(0,1fr) 5.2em}
 .bars.wide .v{white-space:nowrap}
 .bars .v{text-align:right;font-variant-numeric:tabular-nums}
-.formula{font:500 15px/1.5 "Space Grotesk",monospace;background:color-mix(in srgb,var(--acc) 10%,var(--card));border-left:3px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.formula{font:500 14.5px/1.45 "Space Grotesk",monospace;background:color-mix(in srgb,var(--acc) 10%,var(--card));border-left:3px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
 .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
 .flow .st{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;opacity:0;transform:translateY(16px);transition:.5s}
 .slide.on .flow .st{opacity:1;transform:none}
@@ -403,6 +403,113 @@ nav.bar select{height:40px;border-radius:8px;border:1px solid var(--line);backgr
         <li>River, drains, plants and metro lines are placed from public maps, approximately.</li>
         <li>Department details such as sewage flow, water supply and building age are illustrative. The numbers show what the platform can do; they are not Delhi's measured condition.</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ANNEX: METHOD -->
+<section class="slide" data-t="Annex · How ratings are calculated">
+  <div><div class="kick">Annex · The mathematics behind the ratings</div><h2>Every rating is a weighted score, built in four steps</h2>
+  <p class="sub">The method is the weighted overlay used across planning and Geographic Information System (GIS) work, also called Weighted Linear Combination. The same four steps run for every city question.</p></div>
+  <div class="two even">
+    <ol class="steps card">
+      <li><b>Measure each square.</b> Points are counted or the distance to the nearest is taken (plants, bus stops). Lines are summed in kilometres (pipes, drains). Areas are taken as the share of the square they cover (floodplain, forest, vacant land).</li>
+      <li><b>Bring everything to a 0 to 1 scale</b>, so litres, kilometres and percentages can be added together. The extreme 2% at each end is set aside so that one unusual value does not distort the scale. Where more is better (sewer coverage), the scale is reversed.</li>
+      <li><b>Combine with weights</b> into one score from 0 to 100. Officers can change the weights on the dashboard.</li>
+      <li><b>Rank by share of the city</b>: the worst 5% of squares are Critical, the next 10% High, the next 25% Medium, the rest Low.</li>
+    </ol>
+    <div>
+      <div class="formula">Scaled value&nbsp; x′ = (x − P2) ÷ (P98 − P2), kept between 0 and 1</div>
+      <p class="small">P2 and P98 are the 2nd and 98th percentile values across Delhi. Very uneven quantities, such as sewage load, are first taken on a logarithmic scale, log(1 + x).</p>
+      <div class="formula">Score = 100 × Σ (weight × x′) ÷ Σ weights</div>
+      <div class="card" style="margin-top:10px">
+        <h3>Why rank by share and not a fixed cut-off?</h3>
+        <p style="margin:0">A ranking always picks out the worst 5% of the city, whatever the scale of the score. It tells an officer where to act first. It does not say that a square fails a fixed national standard; that comparison is shown separately, for example water supply against the 150 litres per person per day (lpcd) norm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="Annex · River and watershed">
+  <div><div class="kick">Annex · River and watershed</div><h2>A sewage balance for every square, and four scores combined into one priority</h2></div>
+  <div class="two even">
+    <div>
+      <h3>Sewage balance</h3>
+      <div class="formula">Sewage (MLD) = people × 135 litres × 0.8 ÷ 10⁶</div>
+      <div class="formula">Untreated = sewage not on sewers + sewage the plant cannot take</div>
+      <div class="formula">Plant overload = 1 − plant capacity ÷ sewage arriving</div>
+      <p class="small">0.8 is the share of water used that returns as sewage. Each square is linked to a treatment plant by distance, with larger plants serving larger areas. Pollution load is measured as Biochemical Oxygen Demand (BOD): untreated sewage at 180 mg per litre, treated sewage at the plant's outlet value.</p>
+      <h3 style="margin-top:12px">Rain and drains (Rational Method)</h3>
+      <div class="formula">Runoff Q = C × i × A,&nbsp; C = 0.3 + 0.6 × built-up share,&nbsp; i = 50 mm/hour</div>
+      <p class="small">If runoff is more than the drain can carry, the drain is too small for that square.</p>
+    </div>
+    <div>
+      <h3>Four scores and the priority</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Score</th><th>Made of (weight)</th></tr></thead>
+        <tbody>
+        <tr><td>Pollution</td><td>Untreated BOD 45%, factory waste 20%, nearness to drain or river 20%, garbage near drains 15%</td></tr>
+        <tr><td>Treatment gap</td><td>Untreated sewage 60%, homes without sewers 40%</td></tr>
+        <tr><td>Flood risk</td><td>River flood levels 30%, water-logging 25%, satellite flood maps 20%, drain shortfall 15%, built-up 10%</td></tr>
+        <tr><td>Recharge potential</td><td>Soil soaking rate 30%, open land 25%, water-table depth 25%, tube-well use 10%, rainwater-harvesting gap 10%</td></tr>
+        </tbody></table></div>
+      <div class="formula">Priority = 0.35 Pollution + 0.30 Flood + 0.20 Treatment gap + 0.15 Recharge</div>
+      <p class="small"><b>Actions</b> follow simple rules, for example: treatment gap 55 or more and sewer coverage under 65% → extend sewers; plant overloaded by more than 8% → expand the plant; pollution 55 or more within 600 m of a drain → intercept the drain. <b>Projects</b>: touching squares with the same main action are joined into one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="Annex · Metro areas">
+  <div><div class="kick">Annex · Development around metro stations</div><h2>Three scores per square, then a simple decision tree gives the class</h2></div>
+  <div class="two even">
+    <div>
+      <div class="formula">Potential = 0.30 free land + 0.25 room to build + 0.20 old buildings + 0.15 slum redevelopment + 0.10 station importance</div>
+      <div class="formula">Readiness = 0.30 water supply + 0.25 sewer coverage + 0.15 treatment plant spare capacity + 0.15 power spare capacity + 0.15 drainage</div>
+      <div class="formula">Access gap = 0.25 buses + 0.25 footpaths + 0.20 parking, charging and bikes + 0.15 autos and taxis + 0.15 road crossings</div>
+      <p class="small">Each access item is measured as a shortfall, for example 1 − (bus stops within 500 m ÷ 6): six or more stops means no gap.</p>
+      <div class="formula">Extra floor space = (4.0 − present FAR) × buildable land</div>
+      <p class="small">Walking-distance zones: 500 m, 800 m and 2 km from the station.</p>
+    </div>
+    <div class="card">
+      <h3>Decision tree for each square</h3>
+      <ol class="steps" style="margin:0">
+        <li>On a monument, Ridge forest or floodplain area → <b>No-build</b></li>
+        <li>Potential 55 or more and readiness 60 or more → <b>A: ready</b></li>
+        <li>Potential 55 or more, readiness below 60 → <b>B: services first</b></li>
+        <li>Potential 40 to 55 → <b>C: infill</b></li>
+        <li>Potential below 40 → <b>D: improve access and streets</b></li>
+      </ol>
+      <p class="small" style="margin-top:10px">Stations are ranked by the average scores of the squares within 800 m of them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="Annex · Utilities">
+  <div><div class="kick">Annex · Water, sewer and drainage</div><h2>Supply per person from each reservoir, three gap scores, and work quantities</h2></div>
+  <div class="two even">
+    <div>
+      <h3>Water reaching each square</h3>
+      <div class="formula">Reservoir area lpcd = reservoir supply ÷ people it serves</div>
+      <div class="formula">Square lpcd = area lpcd × (0.55 + 0.45 × pipe coverage) × (1 − 0.25 × share of poor pipes)</div>
+      <div class="formula">Shortfall (MLD) = people × (150 − lpcd) ÷ 10⁶</div>
+      <p class="small">A reservoir area below 100 lpcd is a severe deficit, below 150 a deficit.</p>
+      <h3 style="margin-top:12px">Work quantities</h3>
+      <ul>
+        <li>New pipes or sewers (km) = area × road length per km² × share not yet covered</li>
+        <li>New storage = water shortfall × 0.33, that is 8 hours of supply</li>
+        <li>Drains to widen: in proportion to how far runoff exceeds drain capacity</li>
+      </ul>
+    </div>
+    <div>
+      <div class="formula">Water gap = 0.35 supply shortfall + 0.25 areas without pipes + 0.20 old pipes + 0.20 leaks and low pressure</div>
+      <div class="formula">Sewer gap = 0.40 homes without sewers + 0.20 plant overload + 0.20 old sewers + 0.20 blockages and overflows</div>
+      <div class="formula">Drainage gap = 0.40 drain shortfall (Q = C × i × A) + 0.35 water-logging + 0.25 silt</div>
+      <div class="formula">Overall gap = 0.40 Water + 0.35 Sewer + 0.25 Drainage</div>
+      <p class="small">The <b>main problem</b> of a square is the largest of the three gap scores.</p>
+      <div class="card" style="margin-top:10px">
+        <h3>Assumptions to agree before going live</h3>
+        <p style="margin:0">Weights are expert judgement. With MoHUA and the departments they can be fixed through the Analytic Hierarchy Process (AHP), a structured pair-by-pair comparison, or a workshop. Norms such as 135 litres sewage, 150 lpcd supply, 50 mm/hour design rain and FAR 4.0 are all adjustable.</p>
+      </div>
     </div>
   </div>
 </section>
